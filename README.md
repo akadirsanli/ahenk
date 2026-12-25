@@ -9,7 +9,7 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 - **Mükemmel an:** parçanın akılda kalan noktasını seçersin; gerilim, sessizlik ve patlama onun etrafında kurulur.
 - **Yardımcı:** yazdıklarını inceler, eksik olanı söyler, tek dokunuşla düzeltir.
 - **Gerçek insan sesleri:** söylenen “Aah” notaları, konuşulan sözler ve mikrofonla kendi sesin.
-- **Piyano, piano roll, mikser, dersler;** WAV ve MIDI olarak dışa aktarma.
+- **Piyano, piano roll, mikser, dersler;** MP3, WAV ve MIDI olarak dışa aktarma.
 
 ## Geliştirme
 
@@ -20,6 +20,7 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 | `src/sesler.js` | Enstrüman ve davul seslerinin üretimi |
 | `src/motor.js` | Ses motoru, zamanlayıcı, WAV ve MIDI |
 | `src/an.js` | Mükemmel an: başlangıç, geçiş, sessizlik ve bitişler |
+| `src/lame.js` | MP3 kodlayıcı (lamejs, LGPL-3.0) |
 | `src/ekran.js` | Ekranlar, tarzlar, yardımcı, dersler |
 
 ```sh

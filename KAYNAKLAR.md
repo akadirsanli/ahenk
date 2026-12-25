@@ -6,3 +6,7 @@
 - **Konuşulan sözler (go, yes, up, down, no, stop):** Speech Commands, Google. Warden, “Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition”, 2018. https://arxiv.org/abs/1804.03209
 
 Diğer bütün sesler uygulamanın içinde hesaplanarak üretilir.
+
+# MP3 kodlayıcı
+
+`src/lame.js`, [@breezystack/lamejs](https://www.npmjs.com/package/@breezystack/lamejs) 1.2.7 paketinin değiştirilmemiş `dist/lamejs.iife.js` dosyasıdır. LAME kodlayıcısının JavaScript sürümüdür, [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html) lisanslıdır.
