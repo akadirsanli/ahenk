@@ -21,10 +21,10 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 | `src/ekran.js` | Ekranlar, tarzlar, yardımcı, dersler |
 
 ```sh
-sh build.sh                        # site/index.html üretir
+sh build.sh                        # index.html üretir
 npm i playwright && node test/duman.js   # hızlı kontrol
 ```
 
-`main` dalına gönderilen her değişiklik GitHub Pages’e kendiliğinden yayınlanır.
+`src/` değişince `sh build.sh` çalıştırılıp oluşan `index.html` de gönderilir. GitHub Pages `main` dalını kendiliğinden yayınlar.
 
 Ses kayıtlarının kaynağı ve lisansı: [KAYNAKLAR.md](KAYNAKLAR.md)
