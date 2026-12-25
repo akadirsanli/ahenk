@@ -53,7 +53,7 @@ function fix(q){ // dışarıdan gelen projeyi güvenli hale getirir
  p.clips=(Array.isArray(q.clips)?q.clips:[]).slice(0,4000).map(c=>({p:I(c.p),tr:num(c.tr,0,TRK-1,0)|0,b:num(c.b,0,2000,0)|0,len:num(c.len,1,512,1)|0})).filter(c=>p.pat.some(x=>x.id===c.p));
  p.tm=(Array.isArray(q.tm)?q.tm:[]).slice(0,TRK).map(x=>x?1:0);p.hu=num(q.hu,0,1,0);p.sl=num(q.sl,0,.35,0);p.br=q.br?1:0;p.au=(Array.isArray(q.au)?q.au:[]).slice(0,200).map(c=>({b:num(c.b,0,2000,0)|0,len:num(c.len,1,512,1)|0}));p.nid=mx+1;
  const z=q.ez;if(z&&Object.hasOwn(GEN,z.g)&&Array.isArray(z.lay)&&Array.isArray(z.sec)&&Array.isArray(z.prog)&&SCALES[p.sc][1].length===7)p.ez={g:z.g,prog:[0,1,2,3].map(i=>num(z.prog[i],0,6,0)|0),fx:num(z.fx,0,1e9,0)|0,cz:num(z.cz,0,1e9,0)|0,sec:z.sec.slice(0,40).map(s=>({n:String(s.n||'Bölüm').slice(0,24),len:num(s.len,4,64,8)|0,...(Object.hasOwn(GEC,s.x)?{x:s.x}:{}),...([48,96,192,384].includes(s.g)?{g:s.g}:{}),...(s.m?{m:1}:{})})),
-  ...(z.mo?{mo:{k:Object.hasOwn(ANK,z.mo.k)?z.mo.k:'',w:num(z.mo.w,0,4,1)|0,len:z.mo.len==='tam'?'tam':'kisa',st:Object.hasOwn(BAS,z.mo.st)?z.mo.st:'uzak',en:Object.hasOwn(BIT,z.mo.en)?z.mo.en:''}}:{}),xp:Object.fromEntries(Object.entries(z.xp||{}).slice(0,20).filter(([k])=>/^[a-z]\w{0,7}$/.test(k)).map(([k,v])=>[k,num(v,0,1e9,0)|0])),lay:RK.map(r=>{const l=z.lay.find(x=>x&&x.r===r)||{};return{r,p:num(l.p,0,1e9,0)|0,i:num(l.i,0,1e6,0)|0,c:(Array.isArray(l.c)?l.c:[]).slice(0,5).map(x=>num(x,0,1e9,0)|0)}})};
+  ...(z.mo?{mo:{k:Object.hasOwn(ANK,z.mo.k)?z.mo.k:'',w:num(z.mo.w,0,4,1)|0,va:z.mo.va===0?0:1,len:z.mo.len==='tam'?'tam':'kisa',st:Object.hasOwn(BAS,z.mo.st)?z.mo.st:'uzak',en:Object.hasOwn(BIT,z.mo.en)?z.mo.en:''}}:{}),xp:Object.fromEntries(Object.entries(z.xp||{}).slice(0,20).filter(([k])=>/^[a-z]\w{0,7}$/.test(k)).map(([k,v])=>[k,num(v,0,1e9,0)|0])),lay:RK.map(r=>{const l=z.lay.find(x=>x&&x.r===r)||{};return{r,p:num(l.p,0,1e9,0)|0,i:num(l.i,0,1e6,0)|0,c:(Array.isArray(l.c)?l.c:[]).slice(0,5).map(x=>num(x,0,1e9,0)|0)}})};
  if(p.ez){const l=p.ez.lay.find(x=>x.r==='vo');if(!l.c.length)mkVo(p,l)}
  return p}
 const EB=()=>P.bpm*(1-(P.sl||0)),slS=()=>P.sl?12*Math.log2(1-P.sl):0; // slowed: kaset yavaşlatır gibi hem tempo hem perde düşer
@@ -169,8 +169,9 @@ function voice(g,h,key,vel,t,dur){
 /* ---------- Zamanlayıcı ---------- */
 function emit(a,b,song,pid,fn){ // [a,b) aralığındaki notalar
  const run=(p,s,e)=>{const L=p.bars*BAR;for(const c of P.ch){const l=p.d[c.id];if(!l)continue;for(const n of l){if(n.t>=L)continue;let i=Math.max(0,Math.ceil((a-s-n.t)/L));for(let t=s+n.t+i*L;t<e&&t<b;t+=L)fn(c,n,t,Math.min(n.l,e-t))}}};
- if(song){const gp=gapsL(),w=gp.length?wIds(P.ez):[],f0=fn;for(const c of P.clips){const s=c.b*BAR,e=s+c.len*BAR;if(P.tm[c.tr]||e<=a||s>=b)continue;const p=PA(c.p);
+ if(song){const gp=gapsL(),w=gp.length?wIds(P.ez):[],f0=fn,ez=P.ez?P.ez.lay.map(l=>l.p):[];for(const c of P.clips){const s=c.b*BAR,e=s+c.len*BAR;if(P.tm[c.tr]||e<=a||s>=b)continue;const p=PA(c.p);
   fn=!gp.length||w.includes(c.p)?f0:(h,n,t,l)=>{for(const[g0,g1]of gp){if(t>=g0-1&&t<g1-1)return;if(t<g0&&g0-t<1536)return f0(h,n,t,Math.min(l,g0-t),g0)}f0(h,n,t,l)}; // sessizlikte yalnız söz duyulur
+  if(ez.includes(c.p))fn=cesit(fn);
   if(p)run(p,s,e)}}
  else if(ezM())for(const l of P.ez.lay)run(PA(l.p),0,Infinity);else{const p=PA(pid);if(p)run(p,0,Infinity)}}
 const swing=t=>{const m=((t%48)+48)%48;return m>=24?P.sw*15*(1-(m-24)/24):0};

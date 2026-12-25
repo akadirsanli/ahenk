@@ -17,6 +17,12 @@ const fadeF=t=>{const z=P.ez;if(!z||!z.mo)return 1;const B=secT();for(let i=1;i<
 const tapeW=()=>{const z=P.ez;if(!z||!z.mo||z.mo.en!=='kaset')return null;const e=songB();return[e-BAR,e]};
 // kaset yavaşlaması: çalan bütün kaynakların perdesi birlikte düşer
 function tapeV(V,at,a,b,now){if(!V||V.tp)return;V.tp=1;const s=Math.max(a,at,now),f=x=>-3600*Math.min(1,Math.max(0,(x-a)/(b-a)))**1.4;for(const q of V.src){const d=q.detune;if(!d||!q.start)continue;const o=d.value||0;d.setValueAtTime(o+f(s),s);for(let i=1;i<=8;i++)d.linearRampToValueAtTime(o+f(s+(b-s)*i/8),s+(b-s)*i/8)}V.kill(b)}
+// tekrarlarda çeşitleme: 8 ölçüde bir kick yerine trampet dolgusu; anın ikinci yarısında ve ikinci anda ezgiye üst oktav
+function cesit(f){const z=P.ez;if(!z||!z.mo||!z.mo.k||z.mo.va===0)return f;const B=secT(),R={};for(const l of z.lay)l.c.forEach((c,i)=>R[c]=[l.r,i]);const ilk=z.sec.findIndex(s=>s.m),D=LC(LY('dr'))[1];
+ return(h,n,t,l,x)=>{const q=R[h.id];if(!q)return f(h,n,t,l,x);let i=B.length-1;while(i>0&&B[i]*BAR>t+1)i--;const s=z.sec[i],o=t-B[i]*BAR;
+  if(q[0]==='dr'&&q[1]===0&&D&&s.len>=8&&o%3072>=2976&&!s.g){f(D,{...n,k:60,v:.6},t,24,x);if((t+48)%96<48)f(D,{...n,k:60,v:.75},t+12,12,x);return}
+  f(h,n,t,l,x);
+  if(q[0]==='me'&&s.m&&!h.p.mono&&(i>ilk||o>=1536&&s.len>4)&&n.k<92)f(h,{...n,k:n.k+12,v:n.v*.5},t,l,x)}}
 /* geçiş desenleri */
 function xCh(p,k,ins,o){const x=p.ez.xp=p.ez.xp||{};let c=p.ch.find(c=>c.id===x[k]);if(!c){c=addCh(p,ins,o);x[k]=c.id;if(typeof G!=='undefined'&&G&&p===P)syncG(G)}return c.id}
 function xPat(p,k,name,bars){const x=p.ez.xp=p.ez.xp||{};let q=p.pat.find(q=>q.id===x[k]);if(!q){q=addPat(p,name,bars);x[k]=q.id}q.d={};return q}
@@ -45,13 +51,13 @@ function moDraw(){const E=document.getElementById('emo');if(!E||!P.ez||!ezOK())r
  E.innerHTML=`<div class="eh"><h2>Mükemmel an</h2><p>Akılda kalan o tek an. Türünü seç, parça onun etrafında kurulsun.</p></div>
  <div class="mk4">${Object.entries(ANK).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===m.k}" style="--c:${v.c}"><svg viewBox="0 0 100 100" aria-hidden="true">${v.ic}</svg><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div>
  <div class="mc" role="group" aria-label="Parçanın gerilimi"><svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">${o.map(({i,t,L,p})=>`<polygon data-i="${i}" fill="${z.sec[i].m?(ANK[m.k]||ANK.pat).c:C[i%5]}" points="${X(t)},150 ${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')} ${X(t+L)},150"/>`).join('')}</svg>${o.map(({i,t,L})=>`<button class="${z.sec[i].m?'m':''}" data-i="${i}" style="left:${t/tot*100}%;width:${L/tot*100}%" aria-label="${esc(z.sec[i].n)}: buradan çal"><span>${esc(z.sec[i].n)}</span></button>`).join('')}<i id="moh"></i></div>
- <div class="mr"><b>Uzunluk</b>${sg('len',{kisa:['Kısa video','Yaklaşık yarım dakika'],tam:['Tam şarkı','An iki kez gelir']},m.k?m.len:'')}<b>Başlangıç</b>${sg('st',BAS,m.k?m.st:'')}<b>Bitiş</b>${sg('en',BIT,m.k?m.en:'')}<b>Andan önceki söz</b><div class="seg" data-o="w"><button data-v="0" aria-pressed="${!m.w}">Yok</button>${vo.map((c,i)=>`<button data-v="${i+1}" aria-pressed="${m.w===i+1}">${esc(c.name.replace('İnsan: ',''))}</button>`).join('')}</div></div>
+ <div class="mr"><b>Uzunluk</b>${sg('len',{kisa:['Kısa video','Yaklaşık yarım dakika'],tam:['Tam şarkı','An iki kez gelir']},m.k?m.len:'')}<b>Başlangıç</b>${sg('st',BAS,m.k?m.st:'')}<b>Bitiş</b>${sg('en',BIT,m.k?m.en:'')}<b>Tekrarlar</b>${sg('va',{1:['Çeşitlensin','Uzun bölümlerde dolgu ve üst oktav eklenir'],0:['Aynı kalsın','Çizdiğin döngü hiç değişmez']},m.k?String(m.va===0?0:1):'')}<b>Andan önceki söz</b><div class="seg" data-o="w"><button data-v="0" aria-pressed="${!m.w}">Yok</button>${vo.map((c,i)=>`<button data-v="${i+1}" aria-pressed="${m.w===i+1}">${esc(c.name.replace('İnsan: ',''))}</button>`).join('')}</div></div>
  <div class="g mb"><button class="pri" id="moplay" ${a<0?'disabled':''}>Anı dinle</button><button id="mowav" ${a<0?'disabled':''}>Anı indir (${FMT[fmt][0].split(',')[0]})</button><button id="mohook">Ezgiyi akılda kalıcı yap</button><span>${a<0?'Henüz ana bir nokta yok.':'Toplam '+Math.round(tot/BAR*barS())+' saniye, an '+Math.round(o[a].t/BAR*barS())+'. saniyede geliyor.'}</span></div>`}
 const anRange=()=>{const a=anSec(),B=secT(),z=P.ez;if(a<0)return null;return[B[Math.max(0,a-1)]*BAR,(B[a]+z.sec[a].len)*BAR]};
 function moInit(){const E=document.getElementById('emo');E.onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const z=P.ez,sc=b.closest('[data-o]'),from=t=>{setMode(true);T.on?seek(t,true):play(t)},two=()=>{const r=anRange();return r?Math.max(r[0],(secT()[anSec()]-2)*BAR):0};
   if(b.dataset.k){snap();moBuild({k:b.dataset.k});chg();ezDraw();from(two());return}
   if(b.dataset.i){from(secT()[+b.dataset.i]*BAR);return}
-  if(sc){const k=sc.dataset.o,v=b.dataset.v;snap();if(k==='w'){z.mo={...moD(),w:+v};if(anSec()<0)moBuild({});else ezLay(ezOn())}else moBuild({[k]:v});chg();ezDraw();from(k==='st'?0:k==='en'?(v==='dongu'?Math.max(0,songB()-2*BAR):Math.max(0,songB()-4*BAR)):two());return}
+  if(sc){const k=sc.dataset.o,v=b.dataset.v;snap();if(k==='va'){if(anSec()<0)moBuild({});z.mo.va=+v}else if(k==='w'){z.mo={...moD(),w:+v};if(anSec()<0)moBuild({});else ezLay(ezOn())}else moBuild({[k]:v});chg();ezDraw();from(k==='st'?0:k==='en'?(v==='dongu'?Math.max(0,songB()-2*BAR):Math.max(0,songB()-4*BAR)):two());return}
   if(b.id==='moplay')from(two());
   if(b.id==='mohook'){applyFix(()=>TOOL.hook[2]('me'),'me','x');return}
   if(b.id==='mowav'){if(busy)return;busy=true;try{if(T.on)halt();toast('Ses hazırlanıyor…',9e4);await sesVer(await renderWav(true,1,anRange()),fmt,' - o an')}catch(x){toast('Dosya hazırlanamadı: '+x.message,5000)}busy=false}}}

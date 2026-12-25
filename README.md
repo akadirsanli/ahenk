@@ -11,6 +11,8 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 - **Gerçek insan sesleri:** söylenen “Aah” notaları, konuşulan sözler ve mikrofonla kendi sesin.
 - **Piyano, piano roll, mikser, dersler;** MP3, WAV ve MIDI olarak dışa aktarma.
 
+Telefonda tarayıcının “Ana ekrana ekle” seçeneğiyle uygulama gibi açılır; bir kez açıldıktan sonra internetsiz de çalışır.
+
 ## Geliştirme
 
 | Dosya | İçerik |
