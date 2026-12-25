@@ -6,6 +6,7 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 
 - **Dört adım:** tarzını seç, ritmini bul, katmanları çiz, şarkıya dönüştür.
 - **16 tarz:** phonk, cyberpunk, neon gece, slowed, house, techno, trance, dubstep, lo-fi ve diğerleri.
+- **Mükemmel an:** parçanın akılda kalan noktasını seçersin; gerilim, sessizlik ve patlama onun etrafında kurulur.
 - **Yardımcı:** yazdıklarını inceler, eksik olanı söyler, tek dokunuşla düzeltir.
 - **Gerçek insan sesleri:** söylenen “Aah” notaları, konuşulan sözler ve mikrofonla kendi sesin.
 - **Piyano, piano roll, mikser, dersler;** WAV ve MIDI olarak dışa aktarma.
@@ -18,6 +19,7 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 | `src/insan.js` | İnsan sesi kayıtları (sıkıştırılmış) |
 | `src/sesler.js` | Enstrüman ve davul seslerinin üretimi |
 | `src/motor.js` | Ses motoru, zamanlayıcı, WAV ve MIDI |
+| `src/an.js` | Mükemmel an: başlangıç, geçiş, sessizlik ve bitişler |
 | `src/ekran.js` | Ekranlar, tarzlar, yardımcı, dersler |
 
 ```sh

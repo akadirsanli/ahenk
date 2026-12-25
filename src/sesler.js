@@ -112,6 +112,7 @@ function DSP(){
   tamb:()=>bq(mixd([metal(.35,620,t=>exp(-t*15)),.6],[noise(.35,t=>exp(-t*19)),.7]),'hp',7600,1.4),
   dum:()=>mixd([tone(.55,t=>88+34*exp(-t*26),t=>exp(-t*7.5)),1],[tone(.25,t=>182,t=>exp(-t*18)),.3],[bq(noise(.02,t=>exp(-t*200)),'lp',1800,.7),.8]),
   tek:()=>mixd([tone(.22,t=>640,t=>exp(-t*32)),.6],[tone(.22,t=>1130,t=>exp(-t*36)),.5],[tone(.2,t=>1720,t=>exp(-t*44)),.35],[bq(noise(.05,t=>exp(-t*120)),'hp',2600,.7),.9]),
+  rcr:()=>{const x=mixd([metal(2.6,291,t=>exp(-t*2.2)),.5],[noise(2.6,t=>exp(-t*1.7)),1]);bq(x,'hp',1800,.6);x.reverse();for(let i=0;i<x.length;i++)x[i]*=Math.min(1,i/SR/.5,(x.length-i)/SR/.004);return x},
   rise:()=>{const x=arr(4);let y1=0,y2=0;for(let i=0;i<x.length;i++){const t=i/x.length,f=300*2**(t*4.8),g=2*Math.sin(Math.PI*f/SR);const hp=rnd()-y1-.35*y2;y2+=g*hp;y1+=g*y2;x[i]=y2*t*t}return x},
   kph:()=>{const x=tone(.7,t=>47+190*exp(-t*38),t=>exp(-t*4.2)*Math.min(1,(.7-t)*14));for(let i=0;i<x.length;i++)x[i]=Math.tanh(x[i]*3.6)*exp(-i/SR*2);return mixd([bq(x,'lp',3800,.7),1],[noise(.012,t=>exp(-t*380)),.45])},
   yag:()=>{const n=7,x=noise(n,()=>.16);bq(x,'lp',5200,.6);bq(x,'hp',500,.6);for(let j=0;j<420;j++){const a=(rnd()+1)/2*(n-.1)*SR|0,f=1800+2600*(rnd()+1),g=.05+.16*((rnd()+1)/2)**3;for(let i=0;i<900&&a+i<x.length;i++)x[a+i]+=g*Math.sin(TAU*f*i/SR)*exp(-i/140)}for(let i=0;i<x.length;i++)x[i]*=Math.min(1,i/SR/1.2,(x.length-i)/SR/1.6);return x},

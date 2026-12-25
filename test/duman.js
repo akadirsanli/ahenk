@@ -3,5 +3,7 @@ const {chromium}=require('playwright'),path=require('path');
 (async()=>{const b=await chromium.launch(),p=await b.newPage();let hata=0;p.on('pageerror',e=>{hata++;console.log('HATA',e.message)});
 await p.goto('file://'+path.resolve(__dirname,'../index.html'));await p.waitForTimeout(500);
 const r=await p.evaluate(async()=>{const e=[];for(const g in GEN){load(ezNew(g));for(const k of RK)for(const t of TFOR[k]){TOOL[t][2](k);for(const l of P.ez.lay)for(const c of l.c)for(const n of PA(l.p).d[c]||[])if(n.t<0||n.t>=1536||n.l<=0||(l.r!=='dr'&&!isW(c)&&!inSc(n.k)))e.push([g,k,t,n.k,n.t].join(' '))}}
- load(ezNew('phonk'));await ready();setMode(false);const w=await renderWav(false,1);let m=0;for(const v of w.getChannelData(0))m=Math.max(m,Math.abs(v));if(!(m>.2&&m<=1))e.push('WAV düzeyi '+m);return{tarz:Object.keys(GEN).length,hatalar:e.slice(0,10)}});
+ const db=(w,a,b)=>{const x=w.getChannelData(0);let q=0;for(let i=a*44100|0;i<(b*44100|0);i++)q+=x[i]*x[i];return 10*Math.log10(q/((b-a)*44100)+1e-9)},fark=[];
+ for(const k in ANK){load(ezNew('phonk'));moBuild({k,w:0,len:'kisa',en:'dongu'});await ready();const w=await renderWav(true,1),sp=60/EB()/96,t=secT()[1]*BAR*sp,g=ANK[k].g*sp,o=db(w,t-g-1,t-g),s=db(w,t-g*.5,t-.02),n=db(w,t,t+1.5);fark.push(k+' '+[o,s,n].map(Math.round));if(s>n-15)e.push(k+': an öncesi sessiz değil');if(n<o+2)e.push(k+': an öncesinden güçlü değil')}
+ load(ezNew('phonk'));await ready();setMode(false);const w=await renderWav(false,1);let m=0;for(const v of w.getChannelData(0))m=Math.max(m,Math.abs(v));if(!(m>.2&&m<=1))e.push('WAV düzeyi '+m);return{fark,tarz:Object.keys(GEN).length,hatalar:e.slice(0,10)}});
 console.log(r);await b.close();process.exit(hata||r.hatalar.length?1:0)})();

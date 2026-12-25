@@ -2,5 +2,5 @@
 # Kaynak parçaları birleştirip tek dosyalık uygulamayı üretir: index.html
 set -e
 cd "$(dirname "$0")"
-cat src/arayuz.html src/insan.js src/sesler.js src/motor.js src/ekran.js > index.html
+cat src/arayuz.html src/insan.js src/sesler.js src/motor.js src/an.js src/ekran.js > index.html
 echo "index.html hazır ($(wc -c < index.html) bayt)"
