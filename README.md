@@ -1,0 +1,30 @@
+# Ahenk Stüdyo
+
+Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telefonda da çalışır.
+
+**Aç ve kullan: https://akadirsanli.github.io/ahenk/**
+
+- **Dört adım:** tarzını seç, ritmini bul, katmanları çiz, şarkıya dönüştür.
+- **16 tarz:** phonk, cyberpunk, neon gece, slowed, house, techno, trance, dubstep, lo-fi ve diğerleri.
+- **Yardımcı:** yazdıklarını inceler, eksik olanı söyler, tek dokunuşla düzeltir.
+- **Gerçek insan sesleri:** söylenen “Aah” notaları, konuşulan sözler ve mikrofonla kendi sesin.
+- **Piyano, piano roll, mikser, dersler;** WAV ve MIDI olarak dışa aktarma.
+
+## Geliştirme
+
+| Dosya | İçerik |
+| --- | --- |
+| `src/arayuz.html` | Sayfa iskeleti ve stiller |
+| `src/insan.js` | İnsan sesi kayıtları (sıkıştırılmış) |
+| `src/sesler.js` | Enstrüman ve davul seslerinin üretimi |
+| `src/motor.js` | Ses motoru, zamanlayıcı, WAV ve MIDI |
+| `src/ekran.js` | Ekranlar, tarzlar, yardımcı, dersler |
+
+```sh
+sh build.sh                        # site/index.html üretir
+npm i playwright && node test/duman.js   # hızlı kontrol
+```
+
+`main` dalına gönderilen her değişiklik GitHub Pages’e kendiliğinden yayınlanır.
+
+Ses kayıtlarının kaynağı ve lisansı: [KAYNAKLAR.md](KAYNAKLAR.md)
