@@ -5,7 +5,7 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 **Aç ve kullan: https://akadirsanli.github.io/ahenk/**
 
 - **Dört adım:** tarzını seç, ritmini bul, katmanları çiz, şarkıya dönüştür.
-- **16 tarz:** phonk, cyberpunk, neon gece, slowed, house, techno, trance, dubstep, lo-fi ve diğerleri.
+- **21 tarz:** montagem, tropik disko, gece yarısı pop, İstanbul gecesi, karanlık elektro, phonk, cyberpunk, neon gece, slowed, house, techno, trance, dubstep, lo-fi ve diğerleri.
 - **Mükemmel an:** parçanın akılda kalan noktasını seçersin; gerilim, sessizlik ve patlama onun etrafında kurulur.
 - **Yardımcı:** yazdıklarını inceler, eksik olanı söyler, tek dokunuşla düzeltir.
 - **Gerçek insan sesleri:** söylenen “Aah” notaları, konuşulan sözler ve mikrofonla kendi sesin.
