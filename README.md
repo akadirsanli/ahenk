@@ -7,6 +7,7 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 - **Dört adım:** tarzını seç, ritmini bul, katmanları çiz, şarkıya dönüştür.
 - **21 tarz:** montagem, tropik disko, gece yarısı pop, İstanbul gecesi, karanlık elektro, phonk, cyberpunk, neon gece, slowed, house, techno, trance, dubstep, lo-fi ve diğerleri.
 - **Mükemmel an:** parçanın akılda kalan noktasını seçersin; gerilim, sessizlik ve patlama onun etrafında kurulur.
+- **Sesim:** mikrofonla kaydedersin; kalınlaştırma, notaya oturtma, robot, doğrama gibi işlemlerle sesini şarkıya çevirirsin.
 - **Yardımcı:** yazdıklarını inceler, eksik olanı söyler, tek dokunuşla düzeltir.
 - **Gerçek insan sesleri:** söylenen “Aah” notaları, konuşulan sözler ve mikrofonla kendi sesin.
 - **Piyano, piano roll, mikser, dersler;** MP3, WAV ve MIDI olarak dışa aktarma.
@@ -23,6 +24,8 @@ Telefonda tarayıcının “Ana ekrana ekle” seçeneğiyle uygulama gibi açı
 | `src/motor.js` | Ses motoru, zamanlayıcı, WAV ve MIDI |
 | `src/an.js` | Mükemmel an: başlangıç, geçiş, sessizlik ve bitişler |
 | `src/lame.js` | MP3 kodlayıcı (lamejs, LGPL-3.0) |
+| `src/sesim.js` | Sesim: kayıt, efektler, pedler, sesi şarkıya koyma |
+| `src/imlec.js` | Müziğe tepki veren imleç |
 | `src/ekran.js` | Ekranlar, tarzlar, yardımcı, dersler |
 
 ```sh

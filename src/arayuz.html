@@ -44,7 +44,7 @@ nav{display:flex;gap:8px;align-items:center;padding:6px 16px;background:var(--bg
 .v.on{display:flex}
 nav>*{flex:none}main:not(.split) nav{order:-1}
 .pri{background:var(--red);color:#fff;font-weight:600}.pri:hover{background:#b82a16}
-body[data-m=ez] nav,body[data-m=piano] nav,body[data-m=ez] #swk,body[data-m=ez] #met,body[data-m=ez] #loop,body[data-m=ez] #scope{display:none}
+body[data-m=ez] nav,body[data-m=ses] nav,body[data-m=ses] #swk,body[data-m=ses] #met,body[data-m=ses] #loop,body[data-m=ses] #scope,body[data-m=ses] #rec,body[data-m=ez] #rec,body[data-m=piano] nav,body[data-m=ez] #swk,body[data-m=ez] #met,body[data-m=ez] #loop,body[data-m=ez] #scope{display:none}
 #hint{position:relative;z-index:32;flex:none;background:var(--ink);color:#fff;padding:6px 16px;font-size:14px;min-height:32px;font-weight:500}
 @media(max-width:1500px){body[data-m=st] h1,body[data-m=piano] h1{display:none}}
 /* kolay mod */
@@ -100,6 +100,22 @@ span.f{color:var(--dim)}
 .mr{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;align-items:center}.mr .seg{flex-wrap:wrap;justify-self:start}.mb{flex-wrap:wrap;margin-top:14px;align-items:center}.mb span{color:var(--dim)}
 @media(max-width:900px){.mk4{grid-template-columns:1fr 1fr}.mk4 button{grid-template-columns:34px 1fr;gap:0 8px;padding:10px}.mk4 svg{width:34px;height:34px;grid-row:1}.mk4 small{grid-column:1/-1;font-size:13px}.mr{grid-template-columns:minmax(0,1fr);gap:4px}.mr .seg{margin-bottom:8px}.mc button{font-size:12px;padding-left:4px}}
 .fm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.fm button{display:block;height:auto;text-align:left;padding:10px;white-space:normal;line-height:1.35}.fm small{display:block;font-weight:400;font-size:13px}@media(max-width:520px){.fm{grid-template-columns:1fr}}
+.bas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bas button{display:grid;grid-template-columns:54px 1fr;gap:0 14px;align-content:center;text-align:left;background:var(--c);color:#fff;padding:14px;min-height:92px;height:auto;border-radius:6px;white-space:normal;line-height:1.3}.bas button:hover{background:var(--c);filter:brightness(.92)}.bas svg{grid-row:1/3;width:54px;height:54px;align-self:center;fill:#ffcf33}.bas b{font:800 21px/1.15 Gabarito,Figtree,sans-serif}.bas small{font-size:14px}
+.db .bas{grid-template-columns:1fr}.sf{display:grid;gap:12px;justify-items:start}#egen.bak{animation:bak 1s 2}@keyframes bak{50%{box-shadow:0 0 0 8px var(--yel)}}
+#byeni{background:var(--ink);color:#fff;font-weight:700}#byeni::before{content:"+ "}
+#eyol{background:#fff;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}#eyol p{flex:1 1 300px;font-size:16px;color:var(--ink)}.yk{display:flex;flex-wrap:wrap;gap:6px;width:100%}.yk button{display:flex;gap:7px;align-items:center;font-weight:700}.yk i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:14px}.yk .ok i{background:#0b8550;color:#fff}.yk .sira:not([aria-pressed=true]){background:var(--yel)}
+#ses{overflow:auto;background:#7fe0e6}#ses .eb{background:#fff;border-radius:14px;padding:16px 18px}.srow{display:flex;gap:14px;align-items:center}#swav{flex:1;height:130px;border-radius:10px;background:var(--ink);touch-action:none}
+#smic,#smic:hover{width:130px;height:130px;flex:none;padding:0;border-radius:0;background:var(--red);color:#fff;display:grid;place-content:center;justify-items:center;gap:2px;clip-path:polygon(50% 0,61% 14%,78% 6%,82% 22%,98% 26%,92% 43%,100% 57%,87% 67%,88% 85%,70% 85%,59% 100%,46% 89%,30% 97%,25% 81%,7% 79%,12% 61%,0 49%,13% 37%,8% 20%,26% 19%,34% 4%)}#smic svg{width:46px;height:46px}#smic b{font:800 18px Gabarito,Figtree,sans-serif}#smic.on{transform:scale(calc(1 + var(--v,0)*.18)) rotate(calc(var(--v,0)*10deg));background:var(--ink)}
+.sbar{flex-wrap:wrap;margin:12px 0 0;gap:6px}.sfx{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:14px}.sfx button{height:auto;padding:10px 4px;font-weight:700;display:grid;justify-items:center;gap:6px;white-space:normal;line-height:1.15;align-content:start}.sfx svg{width:42px;height:42px;fill:#00869e}.sfx button:nth-child(3n+2) svg{fill:#e3402a}.sfx button:nth-child(3n) svg{fill:#1d4ed8}.sfx button[aria-pressed=true] svg{fill:#ffcf33}
+#ses .ek{display:flex;flex-wrap:wrap;gap:8px 18px}#spad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:12px}#spad button{height:96px;border-radius:4px;color:#fff;font-weight:700;touch-action:none;display:grid;place-content:center;justify-items:center;background:#e3402a}#spad button:nth-child(4n+2){background:#1d4ed8}#spad button:nth-child(4n+3){background:#0b8550}#spad button:nth-child(4n){background:#cf2a7b}#spad b{font:800 26px Gabarito,Figtree,sans-serif}#spad .hit{animation:ped .28s}@keyframes ped{0%{transform:scale(.88) rotate(-3deg);filter:brightness(1.35)}}
+.syer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.syer button{height:auto;text-align:left;padding:12px;white-space:normal;line-height:1.3;align-content:start}.syer b{display:block;font:800 19px/1.2 Gabarito,Figtree,sans-serif}.syer small{font-size:14px;font-weight:400}
+html.im,html.im *{cursor:none!important}html.im input.num,html.im input[type=text]{cursor:text!important}
+#im{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;background:none;overflow:hidden;pointer-events:none;z-index:9999;opacity:0}#im.gor{opacity:1}#im.yaz{opacity:0}#im .o{position:absolute;left:0;top:0;width:27px;height:31px;fill:var(--ink);stroke:#fff;stroke-width:3;stroke-linejoin:round;paint-order:stroke;overflow:visible}#im .s{position:absolute;left:0;top:0;width:34px;height:34px;--c:#e3402a}#im .s svg{position:absolute;inset:0;fill:var(--c);stroke:#fff;stroke-width:5;paint-order:stroke;overflow:visible}#im .s b{position:absolute;inset:0;display:grid;place-items:center;font:800 16px/1 Gabarito,Figtree,sans-serif;color:#fff;text-shadow:0 0 2px #17161c,0 0 2px #17161c}#im>i{position:absolute;width:9px;height:9px;margin:-4px;clip-path:polygon(0 20%,100% 0,80% 100%);animation:kon .5s ease-out forwards}@keyframes kon{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);opacity:0}}
+#imb{position:fixed;right:8px;bottom:3px;z-index:33;min-height:26px;padding:0 10px;font-size:13px;background:#57505d;color:#fff}#imb[aria-pressed=true]{background:var(--yel);color:var(--ink)}
+@media(max-width:900px){.sfx{grid-template-columns:repeat(5,minmax(0,1fr))}.sfx button{font-size:13px}.syer{grid-template-columns:1fr 1fr}#spad{grid-template-columns:repeat(4,minmax(0,1fr))}#spad button{height:78px}}
+@media(max-width:760px){.bas{gap:6px}#eyeni button{grid-template-columns:1fr;justify-items:start;gap:4px;padding:10px;align-content:start}#eyeni svg{grid-row:auto;width:34px;height:34px}#eyeni b{font-size:16px}#eyeni small{display:none}#top button{padding:0 8px}#byeni{padding:0 10px}#smic,#smic:hover{width:104px;height:104px}#swav{height:104px}#eyol{padding:10px}.yk button{padding:0 8px;font-size:14px}}
+@media(min-width:761px) and (max-width:1500px){header{gap:6px;padding:8px 12px}header button{padding:0 9px}header .seg button{padding:0 8px}h1{font-size:20px;margin:0 2px 0 0}#byeni{padding:0 10px}#lcd{min-width:0}}
+@media(max-width:760px){#lcd{display:none}header label.f{font-size:0;gap:0}header label.f .num{font-size:15px;width:50px;padding:0 6px}#spkb,#bproj,#bexp{padding:0 4px;font-size:14px}#undo,#redo{width:36px}}
 /* raf */
 #rack{overflow:auto;background:var(--pan)}
 .split #rack{display:flex;flex:0 1 auto;max-height:38%}
@@ -203,13 +219,14 @@ dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 14px;margin
 <body>
 <header>
  <h1>Ahenk Stüdyo</h1>
- <div class="seg" id="top" role="tablist" aria-label="Ekran"><button role="tab" data-m="ez">Müzik yap</button><button role="tab" data-m="piano">Piyano</button><button role="tab" data-m="st">Stüdyo</button></div>
+ <div class="seg" id="top" role="tablist" aria-label="Ekran"><button role="tab" data-m="ez">Müzik yap</button><button role="tab" data-m="ses">Sesim</button><button role="tab" data-m="piano">Piyano</button><button role="tab" data-m="st">Stüdyo</button></div>
  <div class="g">
   <button id="play" class="ic" aria-label="Çal veya duraklat" title="Çal / duraklat (boşluk)"></button>
   <button id="stop" class="ic" aria-label="Durdur ve başa dön" title="Durdur ve başa dön"><svg viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" rx="2"/></svg></button>
   <button id="rec" class="ic" aria-label="Kayıt" aria-pressed="false" title="Klavyeden çaldığını kaydet"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6"/></svg></button>
  </div>
  <div class="seg" id="mode" role="tablist" aria-label="Çalma modu"><button role="tab" data-m="pat">Döngü</button><button role="tab" data-m="song">Şarkı</button></div>
+ <button id="byeni"><span>Yeni</span></button>
  <button id="spkb"></button>
  <div id="lcd"><span id="pos">1:1:1</span><canvas id="scope"></canvas></div>
  <label class="f">Tempo <input id="bpm" class="num" type="number" min="40" max="240" step="1"></label>
@@ -225,14 +242,16 @@ dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 14px;margin
 </header>
 <main id="main">
  <section id="ez" class="v" data-w="1" aria-label="Müzik yap"><div class="ezin">
-  <div data-w="1"><div id="eles"></div></div>
+  <div data-w="1"><div id="eyeni" class="bas"></div></div>
   <div id="elay"></div>
   <div id="est" role="tablist" aria-label="Adımlar"><button role="tab" data-go="1" aria-selected="true"><i>1</i>Tarzını seç</button><button role="tab" data-go="2"><i>2</i>Ritmini bul</button><button role="tab" data-go="3"><i>3</i>Katmanları çiz</button><button role="tab" data-go="4"><i>4</i>Şarkıya dönüştür</button></div>
   <div id="eadw"><div id="eadv" role="status"></div></div>
+  <div id="eyol" style="display:none"></div>
   <div class="eb" data-w="1"><div class="eh"><h2>Tarzını seç</h2><p id="gd"></p></div><div id="egen"></div><div class="mt"><label class="f">Duygu <select id="emood"></select></label><span class="f">Slowed</span><div class="seg" id="eslw"><button data-v="0">Kapalı</button><button data-v="0.14">Slowed</button><button data-v="0.24">Çok yavaş</button></div><button id="eloop">Dinle</button><button id="esur" class="pri">Bana bir döngü kur</button></div><div class="nx"><button data-go="2" class="pri">Sonraki: ritmini bul</button></div></div>
   <p id="eznone">Açık olan projede kolay katmanlar yok. Yukarıdan bir tarz seçersen yeni parça başlar, bu proje Projeler’de yedeklenir. Bu projeyi düzenlemek için Stüdyo’ya geç.</p>
   <div id="ezbody">
-   <div class="eb" id="ehr" data-w="2"><div class="eh"><h2>İnsan ritmi</h2><p>Bedenin hareket hızına göre müzik kur. Önce kendi doğal tempon, sonra insanı kıpırdatan ritim.</p></div>
+   <div data-w="1"><div id="eles"></div></div>
+  <div class="eb" id="ehr" data-w="2"><div class="eh"><h2>İnsan ritmi</h2><p>Bedenin hareket hızına göre müzik kur. Önce kendi doğal tempon, sonra insanı kıpırdatan ritim.</p></div>
     <div class="hg"><button id="htap"><b>Dokun</b><small>içinden geldiği hızda</small></button>
      <div class="hm"><div id="hsc"></div><div class="hr2"><p id="hres"></p><div class="g" id="hact"></div></div></div>
      <div class="hk"><div class="hs"><span>Kıpırtı</span><div class="seg" id="hsy"></div><div class="hb"><i id="hsn"></i></div></div><div class="g"><span id="hhu"></span><button id="hbr" aria-pressed="false">Nefes ekle</button></div></div></div>
@@ -241,6 +260,7 @@ dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 14px;margin
    <div class="eb" data-w="4" id="emo"></div>
    <div class="eb" data-w="4"><div class="eh"><h2>Bölümler</h2><p>Hangi katman hangi bölümde çalsın? Kutulara tıkla. Toplam <span id="elen"></span>.</p><button id="esplay" class="pri">Şarkıyı dinle</button></div><div class="scroll" id="esong"></div></div>
   </div></div></section>
+ <section id="ses" class="v" aria-label="Sesim"><div class="ezin"></div></section>
  <section id="rack" class="v" aria-label="Kanal rafı"></section>
  <nav>
   <div class="seg" id="tabs" role="tablist">
@@ -285,6 +305,6 @@ dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 14px;margin
 <div id="spot"></div><div id="coach" role="region" aria-label="Ders"></div>
 <dialog id="dlg"><div class="dh"><h2></h2><button class="ic" id="dx" aria-label="Kapat">✕</button></div><div class="db"></div></dialog>
 <div id="menu" role="menu"></div><div id="toast" role="status"></div>
-<input type="file" id="file" hidden>
+<input type="file" id="file" hidden><input type="file" id="sfile" accept="audio/*" hidden>
 <script>
 'use strict';

@@ -53,7 +53,7 @@ function fix(q){ // dışarıdan gelen projeyi güvenli hale getirir
  p.clips=(Array.isArray(q.clips)?q.clips:[]).slice(0,4000).map(c=>({p:I(c.p),tr:num(c.tr,0,TRK-1,0)|0,b:num(c.b,0,2000,0)|0,len:num(c.len,1,512,1)|0})).filter(c=>p.pat.some(x=>x.id===c.p));
  p.tm=(Array.isArray(q.tm)?q.tm:[]).slice(0,TRK).map(x=>x?1:0);p.hu=num(q.hu,0,1,0);p.sl=num(q.sl,0,.35,0);p.br=q.br?1:0;p.au=(Array.isArray(q.au)?q.au:[]).slice(0,200).map(c=>({b:num(c.b,0,2000,0)|0,len:num(c.len,1,512,1)|0}));p.nid=mx+1;
  const z=q.ez;if(z&&Object.hasOwn(GEN,z.g)&&Array.isArray(z.lay)&&Array.isArray(z.sec)&&Array.isArray(z.prog)&&SCALES[p.sc][1].length===7)p.ez={g:z.g,prog:[0,1,2,3].map(i=>num(z.prog[i],0,6,0)|0),fx:num(z.fx,0,1e9,0)|0,cz:num(z.cz,0,1e9,0)|0,sec:z.sec.slice(0,40).map(s=>({n:String(s.n||'Bölüm').slice(0,24),len:num(s.len,4,64,8)|0,...(Object.hasOwn(GEC,s.x)?{x:s.x}:{}),...([48,96,192,384].includes(s.g)?{g:s.g}:{}),...(s.m?{m:1}:{})})),
-  ...(z.mo?{mo:{k:Object.hasOwn(ANK,z.mo.k)?z.mo.k:'',w:num(z.mo.w,0,4,1)|0,va:z.mo.va===0?0:1,len:z.mo.len==='tam'?'tam':'kisa',st:Object.hasOwn(BAS,z.mo.st)?z.mo.st:'uzak',en:Object.hasOwn(BIT,z.mo.en)?z.mo.en:''}}:{}),xp:Object.fromEntries(Object.entries(z.xp||{}).slice(0,20).filter(([k])=>/^[a-z]\w{0,7}$/.test(k)).map(([k,v])=>[k,num(v,0,1e9,0)|0])),lay:RK.map(r=>{const l=z.lay.find(x=>x&&x.r===r)||{};return{r,p:num(l.p,0,1e9,0)|0,i:num(l.i,0,1e6,0)|0,c:(Array.isArray(l.c)?l.c:[]).slice(0,5).map(x=>num(x,0,1e9,0)|0)}})};
+  ...(z.mo?{mo:{k:Object.hasOwn(ANK,z.mo.k)?z.mo.k:'',w:num(z.mo.w,0,8,1)|0,va:z.mo.va===0?0:1,len:z.mo.len==='tam'?'tam':'kisa',st:Object.hasOwn(BAS,z.mo.st)?z.mo.st:'uzak',en:Object.hasOwn(BIT,z.mo.en)?z.mo.en:''}}:{}),...(z.yol?{yol:1}:{}),xp:Object.fromEntries(Object.entries(z.xp||{}).slice(0,20).filter(([k])=>/^[a-z]\w{0,7}$/.test(k)).map(([k,v])=>[k,num(v,0,1e9,0)|0])),lay:RK.map(r=>{const l=z.lay.find(x=>x&&x.r===r)||{};return{r,p:num(l.p,0,1e9,0)|0,i:num(l.i,0,1e6,0)|0,c:(Array.isArray(l.c)?l.c:[]).slice(0,9).map(x=>num(x,0,1e9,0)|0)}})};
  if(p.ez){const l=p.ez.lay.find(x=>x.r==='vo');if(!l.c.length)mkVo(p,l)}
  return p}
 const EB=()=>P.bpm*(1-(P.sl||0)),slS=()=>P.sl?12*Math.log2(1-P.sl):0; // slowed: kaset yavaşlatır gibi hem tempo hem perde düşer
@@ -64,7 +64,7 @@ const hsh=(a,b)=>{let x=Math.imul(a+7|0,374761393)^Math.imul(b+3|0,668265263);x=
 const huT=(c,n,t)=>P.hu&&!c.src?(hsh(t,c.id*131+n.k)+hsh(t,c.id*17+n.k+5))*.009*P.hu:0,huV=(c,n,t)=>clamp(n.v*(1+(P.hu?hsh(t,c.id*31+n.k+9)*.24*P.hu:0)),.03,1);
 const brF=t=>P.br&&P.ez?1-.82*(.5+.5*Math.cos(2*Math.PI*t/(brBars()*BAR))):1;
 const brS=g=>{const l=P.ez&&P.ez.lay.find(x=>x.r==='ak');return l?l.c.map(c=>g.st.get(c)).filter(Boolean):[]};
-const ezM=()=>ED.view==='ez'&&!!P.ez&&ezOK(),loopL=()=>ezM()?1536:PA(ED.pat).bars*BAR;
+const ezM=()=>(ED.view==='ez'||ED.view==='ses')&&!!P.ez&&ezOK(),loopL=()=>ezM()?1536:PA(ED.pat).bars*BAR;
 const TRK=12;
 const SCALES={off:['Kapalı',[]],maj:['Majör',[0,2,4,5,7,9,11]],min:['Minör',[0,2,3,5,7,8,10]],hmin:['Armonik minör',[0,2,3,5,7,8,11]],dor:['Dorian',[0,2,3,5,7,9,10]],phr:['Frigyen',[0,1,3,5,7,8,10]],mix:['Miksolidyen',[0,2,4,5,7,9,10]],hic:['Hicaz',[0,1,4,5,7,8,10]],pmaj:['Pentatonik majör',[0,2,4,7,9]],pmin:['Pentatonik minör',[0,3,5,7,10]],blu:['Blues',[0,3,5,6,7,10]]};
 const CH=id=>P.ch.find(c=>c.id===id),PA=id=>P.pat.find(c=>c.id===id);
@@ -146,6 +146,7 @@ function voice(g,h,key,vel,t,dur){
   if(h.ins==='hhc'||h.ins==='hho'){for(const o of P.ch)if(o.ins==='hho'){const q=g.st.get(o.id);if(q&&q.op&&q.op.t<t)q.op.kill(t)}}
   if(h.ins==='hho')s.op=V;
   const q=c.createBufferSource();q.buffer=gb[0];q.playbackRate.value=2**((k-60)/12);q.connect(dst);e.setValueAtTime(lv,t);if(p.d<.98)e.setTargetAtTime(0,t+p.d*.08,p.d*.22);q.start(t);src.push(q);if(p.d<.98)q.stop(t+p.d*1.6+.1)
+  if(h.ins==='smp'){const nt=/_n$/.test(h.sid);if(nt&&dur!=null)e.setTargetAtTime(0,t+Math.max(.05,dur),Math.max(.02,p.r/3));else if(!nt){const sk=g.sk=g.sk||{},b=sBase(h.sid),o=sk[b];if(o&&o.t<t-.001)o.kill(t);sk[b]=V}} // aynı kaydın parçaları üst üste binmez
   if(h.ins==='smp'&&dur==null)V.off=()=>cut(c.currentTime);else V.off=()=>{};
  }else{
   let from=null;if(p.mono){const l=s.last;if(l&&l.t<=t){if(l.end==null||l.end>t-.02)from=l.key+p.tr+SL;l.kill(t)}s.last=V}
@@ -180,7 +181,7 @@ let tmr=null;
 try{const w=new Worker(URL.createObjectURL(new Blob(['let i;onmessage=e=>{clearInterval(i);if(e.data)i=setInterval(()=>postMessage(0),25)}'],{type:'text/javascript'})));w.onmessage=()=>pumpT();w.onerror=()=>{tmr=null};tmr=w}catch(e){}
 let itv=null;const timer=on=>{if(tmr)tmr.postMessage(on?1:0);clearInterval(itv);if(on)itv=setInterval(pumpT,tmr?120:25)};
 function audio(){ // telefonda müzik yaparken geniş tampon (kopma olmaz), piyano çalarken kısa gecikme
- const w=LITE?(ED.view==='piano'?'balanced':'playback'):'interactive';if(AC&&LITE&&AC._w!==w&&!T.on&&!HELD.size){AC.close();AC=G=null}
+ const w=LITE?(ED.view==='piano'||ED.view==='ses'?'balanced':'playback'):'interactive';if(AC&&LITE&&AC._w!==w&&!T.on&&!HELD.size){AC.close();AC=G=null}
  if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}AC=new(window.AudioContext||window.webkitAudioContext)({latencyHint:w});AC._w=w;G=mkGraph(AC,true);if(T.lv>1)G.rev.disconnect(G.cv)}if(AC.state!=='running')AC.resume();return AC}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&T.on&&AC.state!=='running')AC.resume()});
 const nowA=()=>AC.currentTime-Math.min(.4,AC.outputLatency||0);
