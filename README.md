@@ -26,6 +26,7 @@ Telefonda tarayıcının “Ana ekrana ekle” seçeneğiyle uygulama gibi açı
 | `src/lame.js` | MP3 kodlayıcı (lamejs, LGPL-3.0) |
 | `src/sesim.js` | Sesim: kayıt, efektler, pedler, sesi şarkıya koyma |
 | `src/imlec.js` | Müziğe tepki veren imleç |
+| `src/arsiv.js` | Projelerin kendiliğinden saklanması, çöp kutusu |
 | `src/ekran.js` | Ekranlar, tarzlar, yardımcı, dersler |
 
 ```sh

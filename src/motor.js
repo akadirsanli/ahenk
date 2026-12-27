@@ -44,7 +44,7 @@ function addPat(p,name,bars){const x={id:p.nid++,name,bars,d:{}};p.pat.push(x);r
 const num=(v,a,b,d)=>Number.isFinite(+v)&&v!==null?Math.min(b,Math.max(a,+v)):d;
 function fix(q){ // dışarıdan gelen projeyi güvenli hale getirir
  if(!q||!Array.isArray(q.ch)||!Array.isArray(q.pat))throw Error('Bu dosya bir Ahenk projesi değil.');
- const b=blank(),p={...b,name:String(q.name||b.name).slice(0,60),bpm:num(q.bpm,40,240,120),sw:num(q.sw,0,1,0),loop:q.loop?1:0,key:num(q.key,0,11,0)|0,sc:SCALES[q.sc]?q.sc:'off',mv:num(q.mv,0,1.25,.85),rs:num(q.rs,.4,7,2.4),dt:num(q.dt,1,8,3)|0,df:num(q.df,0,.85,.35)};
+ const b=blank(),p={...b,...(/^\w{3,30}$/.test(q.pid)?{pid:q.pid}:{}),name:String(q.name||b.name).slice(0,60),bpm:num(q.bpm,40,240,120),sw:num(q.sw,0,1,0),loop:q.loop?1:0,key:num(q.key,0,11,0)|0,sc:SCALES[q.sc]?q.sc:'off',mv:num(q.mv,0,1.25,.85),rs:num(q.rs,.4,7,2.4),dt:num(q.dt,1,8,3)|0,df:num(q.df,0,.85,.35)};
  let mx=0;const I=v=>{v=num(v,1,1e9,0)|0;mx=Math.max(mx,v);return v};
  p.ch=q.ch.slice(0,64).map((c,i)=>{const ins=INS[c.ins]?c.ins:'grand',r={id:I(c.id),ins,name:String(c.name||INS[ins].n).slice(0,40),col:/^#[0-9a-f]{6}$/i.test(c.col)?(OLDC.includes(c.col)?COL[OLDC.indexOf(c.col)]:c.col):COL[i%8],mute:c.mute?1:0,solo:c.solo?1:0,src:c.src?1:0,p:{}};
   for(const k in MT)r[k]=num(c[k],MT[k][1],MT[k][2],MT[k][6]);for(const k in BP)r.p[k]=num(c.p&&c.p[k],PT[k]?PT[k][1]:0,PT[k]?PT[k][2]:3,INS[ins].p[k]);if(c.sid!=null)r.sid=String(c.sid).replace(/\W/g,'');return r});

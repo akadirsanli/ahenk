@@ -70,7 +70,11 @@ const YER={
  ezgi:['Ezgiyi söylet','Melodi notalarını senin sesin söyler.',id=>sesNota(id,'me')],
  akor:['Koro yap','Akorları senin sesinden bir koro söyler.',id=>sesNota(id,'ak')]};
 function sesNota(id,r){if(!AB[id+'_n']){toast('Bunun için notası belli bir ses gerekiyor. “Aaaa” diye uzatıp yeniden kaydet.',6000);return null}if(!cnt(r))ezGen(P,r,bestIdea(r));const c=CH(LY(r).c[0]),k=(PA(LY(r).p).d[c.id]||[]).map(n=>n.k).sort((a,b)=>a-b),md=k[k.length>>1]||64,m=ROOT[id];smpCh(c,id+'_n',SMP[id].n+' (nota)');c.vol=r==='ak'?.5:.75;c.p.tr=Math.max(-24,Math.min(24,60-m-12*Math.round((md-m)/12)));c.p.r=.12;c.duck=.4;return r}
-function sesKoy(k){need1();const id=SS.id;if(!id||!AB[id])return;snap();const r=YER[k][2](id);if(!r)return;ED.el=r;chg();setMode(false);SS.yer=k;sesDraw();T.on?0:play(0);toast(YER[k][0]+': sesin parçada. Geri al ile kaldırabilirsin.')}
+// kendi sesin şarkının her bölümünde çalsın (yalnız döngüde değil)
+function sesGir(r){if(!P.clips.length||!ezOK())return;const l=LY(r),B=secB(),i=RK.indexOf(r),tr=(P.clips.find(c=>c.p===l.p)||{tr:i}).tr;P.ez.sec.forEach((s,j)=>{const a=B[j],e=a+s.len;P.clips=P.clips.flatMap(c=>{if(c.p!==l.p||c.b>=e||c.b+c.len<=a)return[c];const o=[];if(c.b<a)o.push({...c,len:a-c.b});if(c.b+c.len>e)o.push({...c,b:e,len:c.b+c.len-e});return o});P.clips.push({p:l.p,tr,b:a,len:s.len})})}
+const sesRol=()=>ezOK()?RK.filter(r=>LC(LY(r)).some(c=>c.ins==='smp'&&(PA(LY(r).p).d[c.id]||[]).length)):[];
+function sesGec(){if(!P.clips.length||!sesRol().length)return 0;let m=1e9;emit(0,songEnd(),true,ED.pat,(c,n,t)=>{if(c.ins==='smp')m=Math.min(m,t)});return m===1e9?-1:m*60/EB()/96}
+function sesKoy(k){need1();const id=SS.id;if(!id||!AB[id])return;snap();const r=YER[k][2](id);if(!r)return;ED.el=r;sesGir(r);chg();setMode(false);SS.yer=k;sesDraw();T.on?0:play(0);toast(YER[k][0]+': sesin parçada. Geri al ile kaldırabilirsin.')}
 /* pedler */
 const padN=()=>{const S=SCALES[P.sc][1].length?SCALES[P.sc][1]:SCALES.min[1],n=S.length;return[...Array(8)].map((_,i)=>P.key+S[i%n]+12*Math.floor(i/n))};
 function padHit(i,el){const id=SS.id;if(!id)return;let r;if(SS.mode==='n'){if(!AB[id+'_n']){sesNota(id,'me');return}const m=ROOT[id],b=padN(),o=12*Math.round((m-b[3])/12),k=b[i]+o;sesCal(id+'_n',2**((k-m)/12))}else{if(i>=CUT[id].length)return;sesCal(id+'_'+i)}
@@ -102,7 +106,7 @@ function ornek(){const x=[];for(const[k,r]of[['vah3',.55],['vgo',1],['vyes',1],[
 function sesInit(){const E=$('ses');E.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const D=b.dataset,s=SMP[SS.id];
   if(b.id==='smic')sesRec();else if(b.id==='sdin')sesCal(SS.id);else if(b.id==='srit'){const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);if(v)toast('Kayıt sırasında döngün bir tur çalar. Kulaklık tak ki müzik mikrofona karışmasın.',6000)}
   else if(b.id==='sdos'){const f=$('sfile');f.value='';f.click()}else if(b.id==='sorn')ornek();else if(D.t){SS.id=D.t;SS.yer=null;sesDraw();sesCal(D.t)}
-  else if(b.id==='ssil'){const id=SS.id,u=P.ch.some(c=>c.ins==='smp'&&sBase(c.sid)===id);if(u){toast('Bu kayıt parçada kullanılıyor. Önce parçadan çıkar (geri al) ya da yerine başka bir kayıt koy.',6000);return}const o=SMP[id];delete SMP[id];SS.id=null;save();sesDraw();void o}
+  else if(b.id==='ssil'){const id=SS.id,u=P.ch.some(c=>c.ins==='smp'&&sBase(c.sid)===id);if(u){toast('Bu kayıt parçada kullanılıyor. Önce parçadan çıkar (geri al) ya da yerine başka bir kayıt koy.',6000);return}sesCop(id);SS.id=null;sesDraw();toast('Kayıt çöp kutusuna taşındı. Projeler’den geri getirebilirsin.')}
   else if(D.x){s.f=fxC({...PRE[D.x][1],a:s.f.a,b:s.f.b,al:s.f.al});sesUyg();sesDraw();sesCal(SS.id)}
   else if(D.m2){SS.mode=D.m2;sesDraw()}else if(b.id==='syaz'){SS.yaz=!SS.yaz;SS.sn=0;b.setAttribute('aria-pressed',SS.yaz);if(SS.yaz){need1();setMode(false);if(ED.view!=='ses')setView('ses');if(!T.on)play(0);toast('Döngü çalıyor. Pedlere bas, çaldıkların ritme oturarak parçaya yazılır.',5000)}}
   else if(D.y)sesKoy(D.y);else if(b.id==='sgit'){setMain('ez');setW(3);selLayer(ED.el)}});
