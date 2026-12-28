@@ -66,7 +66,7 @@ const hsh=(a,b)=>{let x=Math.imul(a+7|0,374761393)^Math.imul(b+3|0,668265263);x=
 const huT=(c,n,t)=>P.hu&&!c.src?(hsh(t,c.id*131+n.k)+hsh(t,c.id*17+n.k+5))*.009*P.hu:0,huV=(c,n,t)=>clamp(n.v*(1+(P.hu?hsh(t,c.id*31+n.k+9)*.24*P.hu:0)),.03,1);
 const brF=t=>P.br&&P.ez?1-.82*(.5+.5*Math.cos(2*Math.PI*t/(brBars()*BAR))):1;
 const brS=g=>{const l=P.ez&&P.ez.lay.find(x=>x.r==='ak');return l?l.c.map(c=>g.st.get(c)).filter(Boolean):[]};
-const ezM=()=>['ez','ses','vid'].includes(ED.view)&&!!P.ez&&ezOK(),loopL=()=>ezM()?1536:PA(ED.pat).bars*BAR;
+const ezM=()=>['ez','ses','vid','dos'].includes(ED.view)&&!!P.ez&&ezOK(),loopL=()=>ezM()?1536:PA(ED.pat).bars*BAR;
 const TRK=12;
 const SCALES={off:['Kapalı',[]],maj:['Majör',[0,2,4,5,7,9,11]],min:['Minör',[0,2,3,5,7,8,10]],hmin:['Armonik minör',[0,2,3,5,7,8,11]],dor:['Dorian',[0,2,3,5,7,9,10]],phr:['Frigyen',[0,1,3,5,7,8,10]],mix:['Miksolidyen',[0,2,4,5,7,9,10]],hic:['Hicaz',[0,1,4,5,7,8,10]],pmaj:['Pentatonik majör',[0,2,4,7,9]],pmin:['Pentatonik minör',[0,3,5,7,10]],blu:['Blues',[0,3,5,6,7,10]]};
 const CH=id=>P.ch.find(c=>c.id===id),PA=id=>P.pat.find(c=>c.id===id);
@@ -203,7 +203,7 @@ function pumpT(){if(!T.on)return;watch();const now=AC.currentTime,sp=60/EB()/96;
   T.q.push([t0,a]);T.time+=12*sp;if(!tickEnd(b))return}}
 function tickEnd(b){T.tick=b;if(T.song){const e=songEnd();if(b>=e){if(P.loop&&e)T.tick=0;else{const w=(T.time-AC.currentTime)*1000;T.on=false;timer(0);setTimeout(()=>{if(!T.on){G.fd.gain.setTargetAtTime(1,AC.currentTime+.3,.05);T.pos=0;T.tick=0;ui()}},w);return false}}}else if(b>0&&b>=loopL())T.tick=0;return true}
 function curPos(){if(!T.on)return T.pos;const now=nowA(),q=T.q;while(q.length>1&&q[1][0]<=now)q.shift();if(q.length&&q[0][0]<=now)T.pos=q[0][1]+Math.min(12,(now-q[0][0])*EB()*1.6);return T.pos}
-async function play(from){audio();if(T.wait)return;if(T.song&&!P.clips.length){T.song=false;toast('Dizilim boş olduğu için desen çalınıyor.')}
+async function play(from){if(DS.on)dosDur();audio();if(T.wait)return;if(T.song&&!P.clips.length){T.song=false;toast('Dizilim boş olduğu için desen çalınıyor.')}
  T.wait=true;ui();await ready();T.wait=false;if(from!=null)T.pos=from;const L=T.song?songEnd():loopL();let s=Math.floor(T.pos/12)*12;if(s>=L)s=0;
  if(T.rec)s-=BAR;T.tick=s;T.time=AC.currentTime+.06;T.q=[];T.vis=[];T.on=true;T.fl=0;T.fo=-1;T.w0=null;T.pos=s;timer(1);pumpT();ui()}
 function halt(){timer(0);T.on=false;if(G){G.fd.gain.cancelScheduledValues(0);G.fd.gain.setTargetAtTime(1,AC.currentTime,.02);G.fl.frequency.cancelScheduledValues(0);G.fl.frequency.setTargetAtTime(20000,AC.currentTime,.02)}if(G)for(const v of[...G.act])v.kill(AC.currentTime);if(G)for(const s of G.st.values()){s.last=null;s.du.gain.cancelScheduledValues(0);s.du.gain.setTargetAtTime(1,AC.currentTime,.01);s.br.gain.cancelScheduledValues(0);s.br.gain.setTargetAtTime(1,AC.currentTime,.05)}T.vis=[];T.q=[];if(T.pos<0)T.pos=0;ui()}

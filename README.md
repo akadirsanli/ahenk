@@ -7,6 +7,7 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 - **Hızlı müzik:** duygunu seç, bitmiş bir parça hemen çalsın; sonra istediğin yerini değiştir.
 - **Dört adım:** tarzını seç, ritmini bul, katmanları çiz, şarkıya dönüştür.
 - **51 tür, 6 aile:** elektronik (phonk, cyberpunk, slowed, house…), pop ve rock, caz ve soul, Türkiye (türkü, Anadolu rock, arabesk, sanat müziği, oyun havası, halay), dünya (reggae, bossa nova, salsa, flamenko…), klasik ve film.
+- **Dosyam:** var olan bir müzik ya da video dosyasını açarsın; dalga üstünde kesme, kopyalama, ters çevirme, hız ve perde, vokal/davul/diğer dengesi, slowed, nightcore, 8D gibi hazır havalar. Tempo ve tonu kendisi bulur, altına aynı tempoda ritim koyar, MP3 ya da WAV olarak indirir. Dosyalar tarayıcıdan çıkmaz.
 - **Videolu müzik:** davula, basa, ezgiye ve frekanslara göre hareket eden altı sahne; dikey, kare veya yatay video çıkışı, şarkı adı, sözler ve kendi resmin.
 - **Mükemmel an:** parçanın akılda kalan noktasını seçersin; gerilim, sessizlik ve patlama onun etrafında kurulur.
 - **Sesim:** mikrofonla kaydedersin; kalınlaştırma, notaya oturtma, robot, doğrama gibi işlemlerle sesini şarkıya çevirirsin. Ağızla yapılan ritim davula, mırıldanan ezgi notaya dönüşür; birden çok kayıt üst üste çalar.
@@ -31,6 +32,7 @@ Telefonda tarayıcının “Ana ekrana ekle” seçeneğiyle uygulama gibi açı
 | `src/imlec.js` | Müziğe tepki veren imleç |
 | `src/fare.js` | Sağ tık menüleri, görünüm çarkı, çoklu seçim, hızlı müzik |
 | `src/tarz.js` | Pop, rock, caz, Türkiye, dünya, klasik ve film türleri |
+| `src/dosya.js` | Dosyam: müzik dosyası açma, kurgu, efektler, vokal/davul ayırma, tempo bulma, altına ritim |
 | `src/video.js` | Videolu müzik: sahneler, önizleme, kayıt |
 | `src/arsiv.js` | Projelerin kendiliğinden saklanması, çöp kutusu |
 | `src/ekran.js` | Ekranlar, tarzlar, yardımcı, dersler |
