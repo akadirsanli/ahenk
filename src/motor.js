@@ -50,7 +50,7 @@ function fix(q){ // dışarıdan gelen projeyi güvenli hale getirir
  let mx=0;const I=v=>{v=num(v,1,1e9,0)|0;mx=Math.max(mx,v);return v};
  p.ch=q.ch.slice(0,64).map((c,i)=>{const ins=INS[c.ins]?c.ins:'grand',r={id:I(c.id),ins,name:String(c.name||INS[ins].n).slice(0,40),col:/^#[0-9a-f]{6}$/i.test(c.col)?(OLDC.includes(c.col)?COL[OLDC.indexOf(c.col)]:c.col):COL[i%8],mute:c.mute?1:0,solo:c.solo?1:0,src:c.src?1:0,p:{}};
   for(const k in MT)r[k]=num(c[k],MT[k][1],MT[k][2],MT[k][6]);for(const k in BP)r.p[k]=num(c.p&&c.p[k],PT[k]?PT[k][1]:0,PT[k]?PT[k][2]:3,INS[ins].p[k]);if(c.sid!=null)r.sid=String(c.sid).replace(/\W/g,'');return r});
- p.pat=q.pat.slice(0,400).map(x=>{const r={id:I(x.id),name:String(x.name||'Desen').slice(0,40),bars:num(x.bars,1,512,1)|0,d:{}};for(const c of p.ch){const l=x.d&&x.d[c.id];if(Array.isArray(l))r.d[c.id]=l.slice(0,30000).map(n=>({t:num(n.t,0,1e6,0)|0,l:Math.max(1,num(n.l,1,1e6,24)|0),k:num(n.k,0,127,60)|0,v:num(n.v,.02,1,.8)}))}return r});
+ p.pat=q.pat.slice(0,400).map(x=>{const r={id:I(x.id),name:String(x.name||'Desen').slice(0,40),bars:num(x.bars,1,512,1)|0,d:{}};for(const c of p.ch){const l=x.d&&x.d[c.id];if(Array.isArray(l))r.d[c.id]=l.slice(0,30000).map(n=>({t:num(n.t,0,1e6,0)|0,l:Math.max(1,num(n.l,1,1e6,24)|0),k:num(n.k,0,127,60)|0,v:num(n.v,.02,1,.8),...(n.o>0&&n.o<1?{o:num(n.o,.05,.99,1)}:{})}))}return r});
  if(!p.pat.length)addPat(p,'Desen 1',1).id=I(++mx);
  p.clips=(Array.isArray(q.clips)?q.clips:[]).slice(0,4000).map(c=>({p:I(c.p),tr:num(c.tr,0,TRK-1,0)|0,b:num(c.b,0,2000,0)|0,len:num(c.len,1,512,1)|0})).filter(c=>p.pat.some(x=>x.id===c.p));
  p.tm=(Array.isArray(q.tm)?q.tm:[]).slice(0,TRK).map(x=>x?1:0);p.hu=num(q.hu,0,1,0);p.sl=num(q.sl,0,.35,0);p.br=q.br?1:0;p.au=(Array.isArray(q.au)?q.au:[]).slice(0,200).map(c=>({b:num(c.b,0,2000,0)|0,len:num(c.len,1,512,1)|0}));p.nid=mx+1;
@@ -171,7 +171,7 @@ function voice(g,h,key,vel,t,dur){
 
 /* ---------- Zamanlayıcı ---------- */
 function emit(a,b,song,pid,fn){ // [a,b) aralığındaki notalar
- const run=(p,s,e)=>{const L=p.bars*BAR;for(const c of P.ch){const l=p.d[c.id];if(!l)continue;for(const n of l){if(n.t>=L)continue;let i=Math.max(0,Math.ceil((a-s-n.t)/L));for(let t=s+n.t+i*L;t<e&&t<b;t+=L)fn(c,n,t,Math.min(n.l,e-t))}}};
+ const run=(p,s,e)=>{const L=p.bars*BAR;for(const c of P.ch){const l=p.d[c.id];if(!l)continue;for(const n of l){if(n.t>=L)continue;let i=Math.max(0,Math.ceil((a-s-n.t)/L));for(let t=s+n.t+i*L;t<e&&t<b;t+=L)if(!(n.o<1)||(hsh(t*7+n.k,c.id)+1)/2<n.o)fn(c,n,t,Math.min(n.l,e-t))}}};
  if(song){const gp=gapsL(),w=gp.length?wIds(P.ez):[],f0=fn,ez=P.ez?P.ez.lay.map(l=>l.p):[];for(const c of P.clips){const s=c.b*BAR,e=s+c.len*BAR;if(P.tm[c.tr]||e<=a||s>=b)continue;const p=PA(c.p);
   fn=!gp.length||w.includes(c.p)?f0:(h,n,t,l)=>{for(const[g0,g1]of gp){if(t>=g0-1&&t<g1-1)return;if(t<g0&&g0-t<1536)return f0(h,n,t,Math.min(l,g0-t),g0)}f0(h,n,t,l)}; // sessizlikte yalnız söz duyulur
   if(ez.includes(c.p))fn=cesit(fn);

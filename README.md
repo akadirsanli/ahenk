@@ -4,11 +4,13 @@ Tarayıcıda çalışan, tek dosyalık müzik stüdyosu. Kurulum gerekmez; telef
 
 **Aç ve kullan: https://akadirsanli.github.io/ahenk/**
 
+- **Hızlı müzik:** duygunu seç, bitmiş bir parça hemen çalsın; sonra istediğin yerini değiştir.
 - **Dört adım:** tarzını seç, ritmini bul, katmanları çiz, şarkıya dönüştür.
 - **51 tür, 6 aile:** elektronik (phonk, cyberpunk, slowed, house…), pop ve rock, caz ve soul, Türkiye (türkü, Anadolu rock, arabesk, sanat müziği, oyun havası, halay), dünya (reggae, bossa nova, salsa, flamenko…), klasik ve film.
 - **Videolu müzik:** davula, basa, ezgiye ve frekanslara göre hareket eden altı sahne; dikey, kare veya yatay video çıkışı, şarkı adı, sözler ve kendi resmin.
 - **Mükemmel an:** parçanın akılda kalan noktasını seçersin; gerilim, sessizlik ve patlama onun etrafında kurulur.
 - **Sesim:** mikrofonla kaydedersin; kalınlaştırma, notaya oturtma, robot, doğrama gibi işlemlerle sesini şarkıya çevirirsin. Ağızla yapılan ritim davula, mırıldanan ezgi notaya dönüşür; birden çok kayıt üst üste çalar.
+- **Fare:** sağ tık her şeyin kendi seçeneklerini açar (telefonda uzun basış), orta tık görünüm çarkını; Ctrl ile sürükleyerek çoklu seçim, Ctrl+K ile komut arama.
 - **Yardımcı:** yazdıklarını inceler, eksik olanı söyler, tek dokunuşla düzeltir.
 - **Gerçek insan sesleri:** söylenen “Aah” notaları, konuşulan sözler ve mikrofonla kendi sesin.
 - **Piyano, piano roll, mikser, dersler;** MP3, WAV ve MIDI olarak dışa aktarma.
@@ -27,6 +29,7 @@ Telefonda tarayıcının “Ana ekrana ekle” seçeneğiyle uygulama gibi açı
 | `src/lame.js` | MP3 kodlayıcı (lamejs, LGPL-3.0) |
 | `src/sesim.js` | Sesim: kayıt, efektler, pedler, sesi şarkıya koyma |
 | `src/imlec.js` | Müziğe tepki veren imleç |
+| `src/fare.js` | Sağ tık menüleri, görünüm çarkı, çoklu seçim, hızlı müzik |
 | `src/tarz.js` | Pop, rock, caz, Türkiye, dünya, klasik ve film türleri |
 | `src/video.js` | Videolu müzik: sahneler, önizleme, kayıt |
 | `src/arsiv.js` | Projelerin kendiliğinden saklanması, çöp kutusu |
