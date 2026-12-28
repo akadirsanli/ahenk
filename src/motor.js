@@ -3,7 +3,7 @@ const OLDC=['#ff6b4a','#ffc145','#9bd35a','#4fc3b0','#6fa8ff','#c58bff','#ff8fb8
 const BP={a:.002,d:1,s:1,r:.2,cut:1,res:.05,env:0,fd:.3,tr:0,vib:0,w:0,uni:1,det:12,sub:0,nz:0,gl:0,mono:0,ld:0,lr:2};
 const WV=['sawtooth','square','triangle','sine'],WN=['Testere','Kare','Üçgen','Sinüs'];
 const CATS=['Piyano ve tuşlu','Klasik','Elektronik','Davul','Gerçek insan sesi'];
-const INS={},KICK=/^k(909|808|ac|hard|ph)$/;
+const INS={},KICK=/^(k(909|808|ac|hard|ph)|bkick2?)$/;
 const S=(id,n,c,k,g,gm,p)=>INS[id]={id,n,c,k,g,gm,p:{...BP,...p}};
 S('grand','Kuyruklu piyano',0,'s',.62,0,{r:.28,cut:.93});S('felt','Yumuşak piyano',0,'s',.66,0,{r:.4,cut:.85});S('bright','Parlak piyano',0,'s',0.8,1,{r:.22});
 S('ep','Elektrikli piyano',0,'s',.5,4,{r:.25,cut:.9});S('dx','FM piyano',0,'s',.45,5,{r:.3});S('harpsi','Klavsen',0,'s',0.8,6,{r:.12});S('mbox','Müzik kutusu',0,'s',.45,10,{r:1.2});
@@ -55,7 +55,7 @@ function fix(q){ // dışarıdan gelen projeyi güvenli hale getirir
  p.clips=(Array.isArray(q.clips)?q.clips:[]).slice(0,4000).map(c=>({p:I(c.p),tr:num(c.tr,0,TRK-1,0)|0,b:num(c.b,0,2000,0)|0,len:num(c.len,1,512,1)|0})).filter(c=>p.pat.some(x=>x.id===c.p));
  p.tm=(Array.isArray(q.tm)?q.tm:[]).slice(0,TRK).map(x=>x?1:0);p.hu=num(q.hu,0,1,0);p.sl=num(q.sl,0,.35,0);p.br=q.br?1:0;p.au=(Array.isArray(q.au)?q.au:[]).slice(0,200).map(c=>({b:num(c.b,0,2000,0)|0,len:num(c.len,1,512,1)|0}));p.nid=mx+1;
  const z=q.ez;if(z&&Object.hasOwn(GEN,z.g)&&Array.isArray(z.lay)&&Array.isArray(z.sec)&&Array.isArray(z.prog)&&SCALES[p.sc][1].length===7)p.ez={g:z.g,prog:[0,1,2,3].map(i=>num(z.prog[i],0,6,0)|0),fx:num(z.fx,0,1e9,0)|0,cz:num(z.cz,0,1e9,0)|0,sec:z.sec.slice(0,40).map(s=>({n:String(s.n||'Bölüm').slice(0,24),len:num(s.len,4,64,8)|0,...(Object.hasOwn(GEC,s.x)?{x:s.x}:{}),...([48,96,192,384].includes(s.g)?{g:s.g}:{}),...(s.m?{m:1}:{})})),
-  ...(z.mo?{mo:{k:Object.hasOwn(ANK,z.mo.k)?z.mo.k:'',w:num(z.mo.w,0,8,1)|0,va:z.mo.va===0?0:1,len:z.mo.len==='tam'?'tam':'kisa',st:Object.hasOwn(BAS,z.mo.st)?z.mo.st:'uzak',en:Object.hasOwn(BIT,z.mo.en)?z.mo.en:''}}:{}),...(z.yol?{yol:1}:{}),xp:Object.fromEntries(Object.entries(z.xp||{}).slice(0,20).filter(([k])=>/^[a-z]\w{0,7}$/.test(k)).map(([k,v])=>[k,num(v,0,1e9,0)|0])),lay:RK.map(r=>{const l=z.lay.find(x=>x&&x.r===r)||{};return{r,p:num(l.p,0,1e9,0)|0,i:num(l.i,0,1e6,0)|0,c:(Array.isArray(l.c)?l.c:[]).slice(0,9).map(x=>num(x,0,1e9,0)|0)}})};
+  ...(z.mo?{mo:{k:Object.hasOwn(ANK,z.mo.k)?z.mo.k:'',w:num(z.mo.w,0,8,1)|0,va:z.mo.va===0?0:1,len:z.mo.len==='tam'?'tam':'kisa',st:Object.hasOwn(BAS,z.mo.st)?z.mo.st:'uzak',en:Object.hasOwn(BIT,z.mo.en)?z.mo.en:''}}:{}),...(z.yol?{yol:1}:{}),...(z.sf?{sf:1,bk:(Array.isArray(z.bk)?z.bk:[]).filter(r=>RK.includes(r))}:{}),xp:Object.fromEntries(Object.entries(z.xp||{}).slice(0,20).filter(([k])=>/^[a-z]\w{0,7}$/.test(k)).map(([k,v])=>[k,num(v,0,1e9,0)|0])),lay:RK.map(r=>{const l=z.lay.find(x=>x&&x.r===r)||{};return{r,p:num(l.p,0,1e9,0)|0,i:num(l.i,0,1e6,0)|0,c:(Array.isArray(l.c)?l.c:[]).slice(0,9).map(x=>num(x,0,1e9,0)|0)}})};
  const K=fixTrk(q.trk);if(K.length)p.trk=K;
  if(p.ez){const l=p.ez.lay.find(x=>x.r==='vo');if(!l.c.length)mkVo(p,l)}
  return p}
@@ -84,16 +84,17 @@ function voxBuf(k){const b=atob(VOXD[k]),n=b.length*2,x=new Float32Array(n);let 
 const vz=k=>VOXR.reduce((b,m,i)=>Math.abs(m-k)<Math.abs(VOXR[b]-k)?i:b,0);
 function gotBuf(k,b){if(!b)return;if(BUF.size>(LITE?80:240)){const u=new Set(P.pat.flatMap(p=>P.ch.flatMap(c=>(p.d[c.id]||[]).map(n=>zk(c,n.k)))));for(const x of BUF.keys())if(!u.has(x)){BUF.delete(x);if(BUF.size<(LITE?60:200))break}}const a=new AudioBuffer({numberOfChannels:b.length,length:b[0].length,sampleRate:44100});b.forEach((x,i)=>a.copyToChannel(x,i));BUF.set(k,a);const p=PEND.get(k);PEND.delete(k);if(p)p.res()}
 function pump(){if(!jobs.length)return;fallback=fallback||new DSP();setTimeout(()=>{const k=jobs.shift();if(k&&!BUF.has(k)){const[i,z]=k.split(':');gotBuf(k,fallback.gen(i,+z))}pump()},0)}
-function need(k){if(BUF.has(k))return Promise.resolve();if(k[0]==='v'&&VOXD[k.split(':')[0]]){BUF.set(k,voxBuf(k.split(':')[0]));return Promise.resolve()}let p=PEND.get(k);if(p)return p.pr;p={};p.pr=new Promise(r=>p.res=r);PEND.set(k,p);const[i,z]=k.split(':');if(wks.length)wks[wi++%wks.length].postMessage([k,i,+z]);else{jobs.push(k);if(jobs.length===1)pump()}return p.pr}
+function need(k){if(BUF.has(k))return Promise.resolve();{const q=k.split(':')[0];if(Object.hasOwn(PKV,q)){let p=PEND.get(k);if(p)return p.pr;p={};PEND.set(k,p);return p.pr=pkCoz(q).then(b=>{BUF.set(k,b)},()=>toast('Bir ses açılamadı.')).finally(()=>PEND.delete(k))}}if(k[0]==='v'&&VOXD[k.split(':')[0]]){BUF.set(k,voxBuf(k.split(':')[0]));return Promise.resolve()}let p=PEND.get(k);if(p)return p.pr;p={};p.pr=new Promise(r=>p.res=r);PEND.set(k,p);const[i,z]=k.split(':');if(wks.length)wks[wi++%wks.length].postMessage([k,i,+z]);else{jobs.push(k);if(jobs.length===1)pump()}return p.pr}
 const zone=k=>Math.round((Math.min(104,Math.max(24,k))-24)/4)*4+24;
 const oid=p=>p.uni>1.4?`~${p.w|0}_${Math.round(p.uni)}_${Math.round(p.det)}_${Math.round(p.sub*20)/20}_${Math.round(p.nz*20)/20}`:null;
-const zk=(c,k)=>{const I=INS[c.ins];if(c.ins==='smp')return null;if(I.k==='v')return'vah'+vz(k+c.p.tr+slS())+':0';if(I.k==='o'){const o=oid(c.p);return o&&o+':'+zone(k+c.p.tr+slS())}return c.ins+':'+(I.k==='d'?0:zone(k+c.p.tr+slS()))};
+const zk=(c,k)=>{const I=INS[c.ins];if(c.ins==='smp')return null;if(I.k==='v')return'vah'+vz(k+c.p.tr+slS())+':0';if(PKK[c.ins])return krYak(c.ins,k+c.p.tr+slS())[0]+':0';if(I.k==='o'){const o=oid(c.p);return o&&o+':'+zone(k+c.p.tr+slS())}return c.ins+':'+(I.k==='d'?0:zone(k+c.p.tr+slS()))};
 const oroot=z=>{const f=440*2**((z-69)/12),d=44100/131072;return 69+12*Math.log2(2*Math.round(f/2/d)*d/440)};
 function getBuf(c,k){if(c.ins==='smp')return AB[c.sid]&&[AB[c.sid],60];const I=INS[c.ins];if(I.k==='d'){const b=BUF.get(c.ins+':0');if(!b)need(c.ins+':0');return b&&[b,60]}
  if(I.k==='v'){const i=vz(k),q='vah'+i+':0';need(q);return[BUF.get(q),VOXR[i]]}
+ if(PKK[c.ins]){const[q,r]=krYak(c.ins,k),b=BUF.get(q+':0');if(b)return[b,r];need(q+':0');for(const[q,r]of PKK[c.ins]){const b=BUF.get(q+':0');if(b)return[b,r]}return null}
  const id=I.k==='o'?oid(c.p):c.ins;if(!id)return null;const R=I.k==='o'?oroot:x=>x,z=zone(k);let b=BUF.get(id+':'+z);if(b)return[b,R(z)];need(id+':'+z);for(let i=4;i<(I.k==='o'?20:80);i+=4)for(const y of[z-i,z+i])if(b=BUF.get(id+':'+y))return[b,R(y)];return null}
 function needed(){const s=new Set();for(const p of P.pat)for(const c of P.ch)for(const n of p.d[c.id]||[]){const k=zk(c,n.k);if(k)s.add(k)}return[...s].filter(k=>!BUF.has(k))}
-function warm(c){const I=INS[c.ins];if(I.k==='d'){if(c.ins!=='smp')need(c.ins+':0');return}if(I.k==='v'){VOXR.forEach((_,i)=>need('vah'+i+':0'));return}const id=I.k==='o'?oid(c.p):c.ins;if(!id||(LITE&&T.on))return;
+function warm(c){const I=INS[c.ins];if(I.k==='d'){if(c.ins!=='smp')need(c.ins+':0');return}if(I.k==='v'){VOXR.forEach((_,i)=>need('vah'+i+':0'));return}if(PKK[c.ins]){PKK[c.ins].forEach(q=>need(q[0]+':0'));return}const id=I.k==='o'?oid(c.p):c.ins;if(!id||(LITE&&T.on))return;
  // telefonda yalnız çalınan sekme için ve dar aralıkta hazırlanır; işlemciyi boş yere yormaz
  if(LITE&&ED.view!=='piano')return;for(const o of LITE||I.k==='o'?[0,4,8,12]:[0,4,8,12,16,20,24,28])for(const z of[60+o,60-o])if(z>=24&&z<=104)need(id+':'+z)}
 async function ready(){const l=needed();if(!l.length)return;let left=l.length;const upd=()=>left>3&&toast('Sesler hazırlanıyor: '+Math.round((1-left/l.length)*100)+'%',4000);upd();await Promise.all(l.map(k=>need(k).then(()=>{left--;upd()})));toastOff()}
@@ -161,7 +162,7 @@ function voice(g,h,key,vel,t,dur){
    for(let i=0;i<n;i++){const x=n>1?i/(n-1)*2-1:0;mk(WV[p.w|0],f,1/Math.sqrt(n),x*p.det+(i%2)*1.7,n>1?x*.75*(i%2?1:-1)||0:0)}
    if(p.sub>.01)mk('sine',f/2,p.sub*1.1,0,0);
    if(p.nz>.01){const q=c.createBufferSource();q.buffer=g.nz;q.loop=true;const a=c.createGain();a.gain.value=p.nz*.5;q.connect(a).connect(dst);q.start(t,Math.random());src.push(q)}
-  }else{const q=c.createBufferSource();q.buffer=gb[0];const R=2**((k-gb[1])/12),pr=q.playbackRate;if(from!=null&&p.gl>.002){pr.setValueAtTime(R*2**((from-k)/12),t);pr.exponentialRampToValueAtTime(R,t+p.gl)}else pr.value=R;if(lfo){if(q.detune)lfo.connect(q.detune);else{const y=c.createGain();y.gain.value=R*.00058;lfo.connect(y).connect(pr)}}q.connect(dst);if(I.k==='l'||I.k==='o'){q.loop=true;q.start(t,p.mono&&I.k==='o'?0:Math.random()*2.5)}else q.start(t);src.unshift(q)}
+  }else{const q=c.createBufferSource();q.buffer=gb[0];const R=2**((k-gb[1])/12),pr=q.playbackRate;if(from!=null&&p.gl>.002){pr.setValueAtTime(R*2**((from-k)/12),t);pr.exponentialRampToValueAtTime(R,t+p.gl)}else pr.value=R;if(lfo){if(q.detune)lfo.connect(q.detune);else{const y=c.createGain();y.gain.value=R*.00058;lfo.connect(y).connect(pr)}}q.connect(dst);if(I.k==='l'||I.k==='o'){q.loop=true;q.start(t,p.mono&&I.k==='o'?0:Math.random()*Math.min(2.5,gb[0].duration*.95))}else q.start(t);src.unshift(q)}
   e.setTargetAtTime(lv,t,Math.max(.0008,p.a/3));
   const hold=dur==null?1e9:dur;if(p.s<.99&&hold>p.a)e.setTargetAtTime(lv*p.s,t+p.a,p.d/3);
   const off=x=>{x=Math.max(x,c.currentTime,t+.004);e.cancelScheduledValues(x);e.setTargetAtTime(0,x,p.r/3.2);V.end=x;for(const q of src)try{q.stop(x+p.r*2.4+.06)}catch(_){}};
