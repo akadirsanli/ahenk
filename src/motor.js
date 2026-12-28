@@ -56,6 +56,7 @@ function fix(q){ // dışarıdan gelen projeyi güvenli hale getirir
  p.tm=(Array.isArray(q.tm)?q.tm:[]).slice(0,TRK).map(x=>x?1:0);p.hu=num(q.hu,0,1,0);p.sl=num(q.sl,0,.35,0);p.br=q.br?1:0;p.au=(Array.isArray(q.au)?q.au:[]).slice(0,200).map(c=>({b:num(c.b,0,2000,0)|0,len:num(c.len,1,512,1)|0}));p.nid=mx+1;
  const z=q.ez;if(z&&Object.hasOwn(GEN,z.g)&&Array.isArray(z.lay)&&Array.isArray(z.sec)&&Array.isArray(z.prog)&&SCALES[p.sc][1].length===7)p.ez={g:z.g,prog:[0,1,2,3].map(i=>num(z.prog[i],0,6,0)|0),fx:num(z.fx,0,1e9,0)|0,cz:num(z.cz,0,1e9,0)|0,sec:z.sec.slice(0,40).map(s=>({n:String(s.n||'Bölüm').slice(0,24),len:num(s.len,4,64,8)|0,...(Object.hasOwn(GEC,s.x)?{x:s.x}:{}),...([48,96,192,384].includes(s.g)?{g:s.g}:{}),...(s.m?{m:1}:{})})),
   ...(z.mo?{mo:{k:Object.hasOwn(ANK,z.mo.k)?z.mo.k:'',w:num(z.mo.w,0,8,1)|0,va:z.mo.va===0?0:1,len:z.mo.len==='tam'?'tam':'kisa',st:Object.hasOwn(BAS,z.mo.st)?z.mo.st:'uzak',en:Object.hasOwn(BIT,z.mo.en)?z.mo.en:''}}:{}),...(z.yol?{yol:1}:{}),xp:Object.fromEntries(Object.entries(z.xp||{}).slice(0,20).filter(([k])=>/^[a-z]\w{0,7}$/.test(k)).map(([k,v])=>[k,num(v,0,1e9,0)|0])),lay:RK.map(r=>{const l=z.lay.find(x=>x&&x.r===r)||{};return{r,p:num(l.p,0,1e9,0)|0,i:num(l.i,0,1e6,0)|0,c:(Array.isArray(l.c)?l.c:[]).slice(0,9).map(x=>num(x,0,1e9,0)|0)}})};
+ const K=fixTrk(q.trk);if(K.length)p.trk=K;
  if(p.ez){const l=p.ez.lay.find(x=>x.r==='vo');if(!l.c.length)mkVo(p,l)}
  return p}
 const EB=()=>P.bpm*(1-(P.sl||0)),slS=()=>P.sl?12*Math.log2(1-P.sl):0; // slowed: kaset yavaşlatır gibi hem tempo hem perde düşer
@@ -66,11 +67,11 @@ const hsh=(a,b)=>{let x=Math.imul(a+7|0,374761393)^Math.imul(b+3|0,668265263);x=
 const huT=(c,n,t)=>P.hu&&!c.src?(hsh(t,c.id*131+n.k)+hsh(t,c.id*17+n.k+5))*.009*P.hu:0,huV=(c,n,t)=>clamp(n.v*(1+(P.hu?hsh(t,c.id*31+n.k+9)*.24*P.hu:0)),.03,1);
 const brF=t=>P.br&&P.ez?1-.82*(.5+.5*Math.cos(2*Math.PI*t/(brBars()*BAR))):1;
 const brS=g=>{const l=P.ez&&P.ez.lay.find(x=>x.r==='ak');return l?l.c.map(c=>g.st.get(c)).filter(Boolean):[]};
-const ezM=()=>['ez','ses','vid','dos'].includes(ED.view)&&!!P.ez&&ezOK(),loopL=()=>ezM()?1536:PA(ED.pat).bars*BAR;
+const ezM=()=>['ez','ses','dos','ana','haz'].includes(ED.view)&&!!P.ez&&ezOK(),loopL=()=>ezM()?1536:PA(ED.pat).bars*BAR;
 const TRK=12;
 const SCALES={off:['Kapalı',[]],maj:['Majör',[0,2,4,5,7,9,11]],min:['Minör',[0,2,3,5,7,8,10]],hmin:['Armonik minör',[0,2,3,5,7,8,11]],dor:['Dorian',[0,2,3,5,7,9,10]],phr:['Frigyen',[0,1,3,5,7,8,10]],mix:['Miksolidyen',[0,2,4,5,7,9,10]],hic:['Hicaz',[0,1,4,5,7,8,10]],pmaj:['Pentatonik majör',[0,2,4,7,9]],pmin:['Pentatonik minör',[0,3,5,7,10]],blu:['Blues',[0,3,5,6,7,10]]};
 const CH=id=>P.ch.find(c=>c.id===id),PA=id=>P.pat.find(c=>c.id===id);
-const songEnd=()=>P.clips.reduce((m,c)=>Math.max(m,(c.b+c.len)*BAR),0);
+const songEnd=()=>trSon(P.clips.reduce((m,c)=>Math.max(m,(c.b+c.len)*BAR),0));
 
 /* ---------- Örnek bankası ---------- */
 const BUF=new Map(),PEND=new Map();let wks=[],wi=0,fallback=null;const jobs=[];
@@ -112,6 +113,7 @@ function mkGraph(ctx,live){
  const g={ctx,live,st:new Map(),act:new Set()},N=v=>{const n=ctx.createGain();n.gain.value=v;return n};
  g.mix=N(1);g.mg=N(1);g.fl=ctx.createBiquadFilter();g.fl.type='lowpass';g.fl.frequency.value=20000;g.fl.Q.value=.9;const cp=ctx.createDynamicsCompressor();cp.threshold.value=-9;cp.knee.value=8;cp.ratio.value=6;cp.attack.value=.004;cp.release.value=.16;
  const pre=N(.5),ws=ctx.createWaveShaper();ws.curve=softC;g.hp=ctx.createBiquadFilter();g.hp.type='highpass';g.hp.Q.value=.6;g.hp.frequency.value=live&&SPKM?95:12;g.fd=N(1);g.mix.connect(g.hp).connect(g.fd).connect(g.fl).connect(g.mg).connect(cp).connect(pre).connect(ws);g.out=ws;ws.connect(ctx.destination);
+ g.tb=N(1);g.fd2=N(1);g.fl2=ctx.createBiquadFilter();g.fl2.type='lowpass';g.fl2.frequency.value=20000;g.fl2.Q.value=.9;g.mg2=N(1);g.tb.connect(g.fd2).connect(g.fl2).connect(g.mg2).connect(ws); // hazır müzik parçaları sıkıştırıcıya girmez
  g.rev=N(1);g.cv=ctx.createConvolver();g.rev.connect(g.cv);const rg=N(.9);g.cv.connect(rg).connect(g.mix);
  g.del=N(1);const a=ctx.createDelay(3),b=ctx.createDelay(3),fb=N(.35),lp=ctx.createBiquadFilter();lp.frequency.value=4200;const pl=ctx.createStereoPanner(),pr=ctx.createStereoPanner();pl.pan.value=-.75;pr.pan.value=.75;
  g.del.connect(lp).connect(a).connect(b).connect(fb).connect(lp);a.connect(pl).connect(g.mix);b.connect(pr).connect(g.mix);g.dl=[a,b,fb];
@@ -129,7 +131,7 @@ function syncG(g){if(!g)return;const c=g.ctx,solo=P.ch.some(x=>x.solo);
   if(s.dv!==h.drv){s.dv=h.drv;s.ws.curve=drvC(h.drv)}
   const dr=h.drv>=.01,eq=!!(h.lo||h.mid||h.hi),rk=dr*2+eq;if(s.rk!==rk){s.rk=rk;for(const n of[s.in,s.ws,s.lo,s.mid,s.hi])n.disconnect();let a=s.in;for(const n of[...(dr?[s.ws]:[]),...(eq?[s.lo,s.mid,s.hi]:[]),s.du]){a.connect(n);a=n}} // kullanılmayan efekt işlemci yemez
   setP(g,s.lo.gain,h.lo);setP(g,s.mid.gain,h.mid);setP(g,s.hi.gain,h.hi);setP(g,s.vol.gain,h.mute||(solo&&!h.solo)?0:h.vol**1.6);setP(g,s.pan.pan,h.pan);setP(g,s.rv.gain,Math.min(1.5,h.rev**1.4*1.3*(1+2.2*(P.sl||0))));setP(g,s.dl.gain,h.del**1.3)}
- setP(g,g.mg.gain,P.mv**1.6);const dt=Math.min(2.9,P.dt*15/EB());setP(g,g.dl[0].delayTime,dt);setP(g,g.dl[1].delayTime,dt);setP(g,g.dl[2].gain,P.df);
+ setP(g,g.mg.gain,P.mv**1.6);setP(g,g.mg2.gain,(P.mv/.85)**1.6*.9);if(g===G)trEsle();const dt=Math.min(2.9,P.dt*15/EB());setP(g,g.dl[0].delayTime,dt);setP(g,g.dl[1].delayTime,dt);setP(g,g.dl[2].gain,P.df);
  const rs=Math.round(Math.min(g.live&&LITE?(T.lv?.8:1.4):9,P.rs*(1+(P.sl||0)))*10)/10;if(g.rs!==rs){g.rs=rs;clearTimeout(g.rt);if(g.live&&g.cv.buffer)g.rt=setTimeout(()=>g.cv.buffer=ir(rs,c.sampleRate),180);else g.cv.buffer=ir(rs,c.sampleRate)}}
 
 /* Tek bir notayı çalar. dur=null ise canlı: dönen nesnenin off() ile bırakılır */
@@ -196,17 +198,17 @@ function pumpT(){if(!T.on)return;watch();const now=AC.currentTime,sp=60/EB()/96;
  if(T.time<now-.01){if(++T.skip>1){T.la=Math.min(.9,T.la+.12);if(LITE)T.max=Math.max(24,T.max-6)}while(T.time<now+.02){T.time+=12*sp;if(!tickEnd(T.tick+12))return}}
  const tw=T.song?tapeW():null;while(T.time<now+T.la){const a=T.tick,b=a+12,t0=T.time;
   if(a>=0)emit(a,b,T.song,ED.pat,(c,n,t,l,x)=>{const at=t0+(t-a+swing(t))*sp+huT(c,n,t);if(n.mute)return;const V=voice(G,c,n.k,huV(c,n,t),at,l*sp);if(V&&x!=null)V.kill(t0+(x-a)*sp);if(tw&&t+l>tw[0]&&t<tw[1])tapeV(V,at,t0+(tw[0]-a)*sp,t0+(tw[1]-a)*sp,now);T.vis.push([c.id,n.k,at,at+Math.max(.09,l*sp),n.v])});
-  const f=T.song&&a>=0?swF(a):20000;if(f!==T.fl||f<20000){T.fl=f;G.fl.frequency.setTargetAtTime(f,t0,.02)}
-  const fo=T.song&&a>=0?fadeF(a):1;if(fo!==T.fo){T.fo=fo;G.fd.gain.setTargetAtTime(fo,t0,.008)}
+  const f=T.song&&a>=0?swF(a):20000;if(f!==T.fl||f<20000){T.fl=f;for(const q of[G.fl,G.fl2])q.frequency.setTargetAtTime(f,t0,.02)}
+  const fo=T.song&&a>=0?fadeF(a):1;if(fo!==T.fo){T.fo=fo;for(const q of[G.fd,G.fd2])q.gain.setTargetAtTime(fo,t0,.008)}
   if(a>=0&&P.br)for(const s of brS(G))s.br.gain.setTargetAtTime(brF(a),t0,.06);
   if((ED.met||a<0)&&a%96===0)click(t0,((a%BAR)+BAR)%BAR===0);
   T.q.push([t0,a]);T.time+=12*sp;if(!tickEnd(b))return}}
-function tickEnd(b){T.tick=b;if(T.song){const e=songEnd();if(b>=e){if(P.loop&&e)T.tick=0;else{const w=(T.time-AC.currentTime)*1000;T.on=false;timer(0);setTimeout(()=>{if(!T.on){G.fd.gain.setTargetAtTime(1,AC.currentTime+.3,.05);T.pos=0;T.tick=0;ui()}},w);return false}}}else if(b>0&&b>=loopL())T.tick=0;return true}
+function tickEnd(b){T.tick=b;if(T.song){const e=songEnd();if(b>=e){if(P.loop&&e){T.tick=0;trCal(G,0,Infinity,T.time)}else{const w=(T.time-AC.currentTime)*1000;T.on=false;timer(0);setTimeout(()=>{if(!T.on){for(const q of[G.fd,G.fd2])q.gain.setTargetAtTime(1,AC.currentTime+.3,.05);T.pos=0;T.tick=0;ui()}},w);return false}}}else if(b>0&&b>=loopL())T.tick=0;return true}
 function curPos(){if(!T.on)return T.pos;const now=nowA(),q=T.q;while(q.length>1&&q[1][0]<=now)q.shift();if(q.length&&q[0][0]<=now)T.pos=q[0][1]+Math.min(12,(now-q[0][0])*EB()*1.6);return T.pos}
-async function play(from){if(DS.on)dosDur();if(MX.on)mDur();audio();if(T.wait)return;if(T.song&&!P.clips.length){T.song=false;toast('Dizilim boş olduğu için desen çalınıyor.')}
- T.wait=true;ui();await ready();T.wait=false;if(from!=null)T.pos=from;const L=T.song?songEnd():loopL();let s=Math.floor(T.pos/12)*12;if(s>=L)s=0;
- if(T.rec)s-=BAR;T.tick=s;T.time=AC.currentTime+.06;T.q=[];T.vis=[];T.on=true;T.fl=0;T.fo=-1;T.w0=null;T.pos=s;timer(1);pumpT();ui()}
-function halt(){timer(0);T.on=false;if(G){G.fd.gain.cancelScheduledValues(0);G.fd.gain.setTargetAtTime(1,AC.currentTime,.02);G.fl.frequency.cancelScheduledValues(0);G.fl.frequency.setTargetAtTime(20000,AC.currentTime,.02)}if(G)for(const v of[...G.act])v.kill(AC.currentTime);if(G)for(const s of G.st.values()){s.last=null;s.du.gain.cancelScheduledValues(0);s.du.gain.setTargetAtTime(1,AC.currentTime,.01);s.br.gain.cancelScheduledValues(0);s.br.gain.setTargetAtTime(1,AC.currentTime,.05)}T.vis=[];T.q=[];if(T.pos<0)T.pos=0;ui()}
+async function play(from){if(DS.on)dosDur();if(MX.on)mDur();audio();if(T.wait)return;if(T.song&&!songEnd()){if(ED.view==='ana'){toast('Şarkında henüz çalan bir şey yok. Aşağıdaki kutulardan birini aç ya da bir katman yaz.',5000);return}T.song=false;toast('Şarkı düzeni boş olduğu için döngü çalınıyor.')}
+ T.wait=true;ui();try{await ready();if(T.song)await trHaz()}finally{T.wait=false}if(from!=null)T.pos=from;const L=T.song?songEnd():loopL();let s=Math.floor(T.pos/12)*12;if(s>=L)s=0;
+ if(T.rec)s-=BAR;T.tick=s;T.time=AC.currentTime+.06;T.q=[];T.vis=[];T.on=true;T.fl=0;T.fo=-1;T.w0=null;T.pos=s;if(T.song)trCal(G,s,Infinity,T.time);timer(1);pumpT();ui()}
+function halt(){timer(0);T.on=false;if(G){trSus(G);for(const q of[G.fd,G.fd2]){q.gain.cancelScheduledValues(0);q.gain.setTargetAtTime(1,AC.currentTime,.02)}for(const q of[G.fl,G.fl2]){q.frequency.cancelScheduledValues(0);q.frequency.setTargetAtTime(20000,AC.currentTime,.02)}}if(G)for(const v of[...G.act])v.kill(AC.currentTime);if(G)for(const s of G.st.values()){s.last=null;s.du.gain.cancelScheduledValues(0);s.du.gain.setTargetAtTime(1,AC.currentTime,.01);s.br.gain.cancelScheduledValues(0);s.br.gain.setTargetAtTime(1,AC.currentTime,.05)}T.vis=[];T.q=[];if(T.pos<0)T.pos=0;ui()}
 function stop(){const w=T.on;halt();T.rec=false;T.pos=0;ui()}
 
 /* Canlı çalma + kayıt */
@@ -218,8 +220,8 @@ function pedal(on){ED.sus=on;if(!on)for(const[k,r]of[...HELD])if(!r.on)noteOff(k
 function audition(h,k,v=.8,d=.35){audio();voice(G,h,k,v,AC.currentTime,d)}
 
 /* ---------- Dışa aktarma ---------- */
-async function renderWav(song,loops,rg){await ready();const S=rg?rg[0]:0,L=(rg?rg[1]:song?songEnd():loopL()*loops)-S,tw=song?tapeW():null,sp=60/EB()/96,dur=L*sp+Math.min(6,P.rs+1);
- const c=new OfflineAudioContext(2,Math.ceil(dur*44100),44100),g=mkGraph(c,false),ev=[];emit(S,S+L,song,ED.pat,(h,n,t,l,x)=>{if(!n.mute)ev.push([Math.max(0,(t-S+swing(t))*sp+huT(h,n,t)),h,n,Math.min(l,S+L-t)*sp,huV(h,n,t),x==null?null:(x-S)*sp,tw&&t+l>tw[0]&&t<tw[1]])});ev.sort((a,b)=>a[0]-b[0]);if(P.br)for(const s of brS(g))for(let t=0;t<L;t+=24)s.br.gain.setTargetAtTime(brF(t+S),t*sp,.06);if(song&&P.au.length)for(let t=0;t<L;t+=24)g.fl.frequency.setTargetAtTime(swF(t+S),t*sp,.02);if(song&&P.ez&&P.ez.mo)for(let t=0;t<=L;t+=12)g.fd.gain.setTargetAtTime(fadeF(t+S),t*sp,.008);
+async function renderWav(song,loops,rg){await ready();if(song)await trHaz();const S=rg?rg[0]:0,L=(rg?rg[1]:song?songEnd():loopL()*loops)-S,tw=song?tapeW():null,sp=60/EB()/96,dur=L*sp+Math.min(6,P.rs+1);
+ const c=new OfflineAudioContext(2,Math.ceil(dur*44100),44100),g=mkGraph(c,false),ev=[];emit(S,S+L,song,ED.pat,(h,n,t,l,x)=>{if(!n.mute)ev.push([Math.max(0,(t-S+swing(t))*sp+huT(h,n,t)),h,n,Math.min(l,S+L-t)*sp,huV(h,n,t),x==null?null:(x-S)*sp,tw&&t+l>tw[0]&&t<tw[1]])});ev.sort((a,b)=>a[0]-b[0]);if(P.br)for(const s of brS(g))for(let t=0;t<L;t+=24)s.br.gain.setTargetAtTime(brF(t+S),t*sp,.06);if(song)trCal(g,S,S+L,0);if(song&&P.au.length)for(let t=0;t<L;t+=24)for(const q of[g.fl,g.fl2])q.frequency.setTargetAtTime(swF(t+S),t*sp,.02);if(song&&P.ez&&P.ez.mo)for(let t=0;t<=L;t+=12)for(const q of[g.fd,g.fd2])q.gain.setTargetAtTime(fadeF(t+S),t*sp,.008);
  let i=0;const go=t=>{while(i<ev.length&&ev[i][0]<t){const[a,h,n,l,v,x,tp]=ev[i++],V=voice(g,h,n.k,v,a,l);if(V&&x!=null)V.kill(x);if(tp)tapeV(V,a,(tw[0]-S)*sp,(tw[1]-S)*sp,0)}};
  if(typeof c.suspend==='function'){const Q=1.5;go(Q);for(let t=Q;t<dur;t+=Q)c.suspend(t).then(()=>{go(t+Q);toast('Ses hazırlanıyor: '+Math.round(t/dur*100)+'%',5000);c.resume()})}else go(1e9);
  return c.startRendering()}
