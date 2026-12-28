@@ -7,7 +7,7 @@ const ANK={pat:{n:'Patlama',d:'Trampet hızlanır, her şey susar, hepsi birden 
 const BAS={ritim:['Ritimle','Yalnız davul başlar.','dr',0],uzak:['Uzaktan','Boğuk başlar, yavaşça yaklaşır.','dr ak ar',1],ses:['İnsan sesiyle','Akor ve ses, davul yok.','ak vo',0],kanca:['Doğrudan ezgiyle','İlk saniyede ana ezgiyi duyurur.','dr bs ak me',0]};
 const BIT={sert:['Tek vuruş','Her şey bir vuruşla kesilir.'],son:['Yavaşça söner','Ses son bölüm boyunca kısılır.'],kaset:['Kaset durur','Son ölçüde perde düşer ve durur.'],dongu:['Başa bağlanır','Video başa sarınca parça kesintisiz sürer.']};
 const GEC={yuk:'Yükselen ses',rulo:'Trampet rulosu',ters:'Ters zil',dol:'Tom dolgusu'};
-const moD=(p=P)=>p.ez.mo||{k:'',w:1,len:'kisa',st:'uzak',en:'dongu'};
+const moD=(p=P)=>p.ez.mo||{k:'',w:GEN[p.ez.g].soz===0?0:1,len:'kisa',st:'uzak',en:'dongu'};
 const secT=(p=P)=>{let b=0;return p.ez.sec.map(s=>{const x=b;b+=s.len;return x})};
 // sessizlikler: [başlangıç, bitiş] vuruş zamanı
 const gapsL=()=>{const z=P.ez;if(!z||!P.clips.length)return[];const B=secT(),o=[];z.sec.forEach((s,i)=>{if(s.g&&i<z.sec.length-1){const e=(B[i]+s.len)*BAR;o.push([e-s.g,e])}});return o};
@@ -37,8 +37,8 @@ const xIds=z=>[z.fx,...Object.keys(GEC).map(k=>z.xp&&z.xp[k]).filter(Boolean)],w
 const anSec=()=>{const i=P.ez.sec.findIndex(s=>s.m);return i};
 const barS=()=>240/EB();
 function moBuild(o){const z=P.ez,m=z.mo={...moD(),...o},K=ANK[m.k]||ANK.pat;if(!m.k)m.k='pat';
- for(const r of RK)if(!cnt(r)&&!(r==='dr'&&z.g==='amb'))ezGen(P,r,bestIdea(r));
- const sl=barS()>2.1,vs=barS()>2.8,ger={fx:1,x:K.x,g:K.g},B=BAS[m.st],bit=m.en==='sert'?'dr bs ak me':m.en==='son'?'dr bs ak me vo':m.en==='kaset'?'dr bs ak me':'dr bs';
+ for(const r of RK)if(!cnt(r)&&!(r==='dr'&&(z.g==='amb'||GEN[z.g].dr[0].search(/[^.|]/)<0)))ezGen(P,r,bestIdea(r));
+ const sl=barS()>2.1,vs=barS()>2.8,ger={fx:1,x:GEN[z.g].aku&&K.x!=='ters'?'dol':K.x,g:K.g},B=BAS[m.st],bit=m.en==='sert'?'dr bs ak me':m.en==='son'?'dr bs ak me vo':m.en==='kaset'?'dr bs ak me':'dr bs';
  let L;if(m.len==='kisa')L=[{n:'Giriş',len:4,l:B[2],sw:B[3],...ger},{n:'O an',len:vs?4:8,l:K.an,m:1},...(m.en==='dongu'?[]:[{n:'Bitiş',len:4,l:bit}])];
  else L=[{n:'Giriş',len:sl?4:8,l:B[2],sw:B[3]},{n:'Bölüm',len:8,l:'dr bs ak'},{n:'Gerilim',len:4,l:K.ger,sw:K.sw,...ger},{n:'O an',len:8,l:K.an,m:1},{n:'Ara',len:sl?4:8,l:'ak vo'},{n:'Gerilim 2',len:4,l:K.ger+' me',sw:K.sw,...ger},{n:'O an 2',len:sl?8:16,l:K.an,m:1},{n:'Bitiş',len:sl?4:8,l:bit}];
  z.sec=L.map(s=>({n:s.n,len:s.len,...(s.x?{x:s.x}:{}),...(s.g?{g:s.g}:{}),...(s.m?{m:1}:{})}));P.loop=m.en==='dongu'?1:0;

@@ -10,6 +10,8 @@ S('ep','Elektrikli piyano',0,'s',.5,4,{r:.25,cut:.9});S('dx','FM piyano',0,'s',.
 S('organ','Kilise orgu',0,'l',.62,19,{a:.05,r:.35,cut:.92});
 S('strings','Yaylı orkestra',1,'l',.85,48,{a:.22,r:.55,cut:.86});S('violin','Keman',1,'l',.62,40,{a:.09,r:.22,vib:.35,cut:.92});S('cello','Çello',1,'l',.8,42,{a:.11,r:.28,vib:.3,cut:.85});
 S('pizz','Pizzicato',1,'s',0.85,45,{r:.3});S('harp','Arp',1,'s',.55,46,{r:1.1});S('guitar','Klasik gitar',1,'s',.55,24,{r:.25});S('baglama','Bağlama',1,'s',0.95,104,{r:.22});
+S('egit','Elektro gitar, temiz',1,'s',.6,27,{r:.25});S('dist','Elektro gitar, distorsiyonlu',1,'s',.34,30,{r:.09,cut:.9});S('agit','Akustik gitar',1,'s',.62,25,{r:.3});S('kanun','Kanun',1,'s',1.05,107,{r:.5});S('ud','Ud',1,'s',1.15,105,{r:.2});S('ebas','Bas gitar',1,'s',.46,33,{r:.1});S('kbas','Kontrbas',1,'s',.42,32,{r:.14});
+S('sax','Saksofon',1,'l',.75,66,{a:.045,r:.14,vib:.22});S('trp','Trompet',1,'l',0.8,56,{a:.03,r:.12,vib:.14});S('zurna','Zurna',1,'l',0.61,111,{a:.02,r:.08,vib:.2});S('agor','Akordeon',1,'l',.9,21,{a:.05,r:.12,vib:.1});S('hamm','Caz orgu',0,'l',.6,16,{a:.008,r:.08,vib:.16});
 S('flute','Flüt',1,'l',.62,73,{a:.07,r:.16,vib:.2});S('ney','Ney',1,'l',.7,77,{a:.13,r:.25,vib:.28});S('clar','Klarnet',1,'l',.6,71,{a:.05,r:.13,vib:.08});S('oboe','Obua',1,'l',0.65,68,{a:.05,r:.14,vib:.18});
 S('brass','Bakır nefesliler',1,'l',.7,61,{a:.07,r:.22,cut:.62,env:.32,fd:.7});S('choir','Koro',1,'l',.85,52,{a:.3,r:.7,vib:.08});S('timp','Timpani',1,'s',.8,47,{r:1});S('marimba','Marimba',1,'s',.6,12,{r:.6});
 S('saw','Süper testere',2,'o',0.6,81,{a:.006,d:.5,s:.75,r:.28,w:0,uni:7,det:22,cut:.86,sub:.15});
@@ -27,7 +29,7 @@ S('padw','Sıcak pad',2,'l',.85,89,{a:.6,r:1.3,cut:.78});S('padg','Cam pad',2,'l
 S('cowb','Phonk cowbell',2,'s',.5,56,{r:.12,cut:.95});S('b808','Kirli 808 bas',2,'s',.42,38,{r:.12,gl:.05,mono:1});
 S('csb','Film synth brass',2,'o',.46,62,{a:.22,d:1.4,s:.8,r:1.1,w:0,uni:3,det:9,cut:.5,res:.08,env:.3,fd:1.5,vib:.12});S('cyb','Siber bas',2,'o',.19,38,{a:.003,d:.3,s:.8,r:.07,w:1,uni:5,det:30,sub:.6,cut:.5,res:.3,env:.38,fd:.16,mono:1});
 S('vah','Şarkı söyleyen insan',4,'v',1.4,52,{a:.012,r:.22});[['vgo','Go',49],['vyes','Yes',49],['vup','Up',49],['vdown','Down',49],['vno','No',49],['vstop','Stop',49]].forEach(([i,n,g])=>S(i,'İnsan: “'+n+'”',4,'d',1.25,g,{d:1}));
-[['kph','Phonk kick',.6,36],['yag','Yağmur',.5,70],['viny','Plak cızırtısı',.5,70],['k909','Kick 909',0.7,36],['k808','Kick 808',0.6,35],['khard','Sert kick',.6,36],['kac','Akustik kick',1.2,36],['s909','Trampet 909',1.05,40],['sac','Akustik trampet',1.5,38],['clap','El çırpma',1.15,39],['rim','Rim',0.75,37],['hhc','Kapalı hi-hat',0.85,42],['hho','Açık hi-hat',0.75,46],['shk','Shaker',0.8,70],['tamb','Tef',0.8,54],['crash','Crash zil',0.55,49],['ride','Ride zil',0.6,51],['tom','Tom',.75,47],['cow','Cowbell',0.7,56],['dum','Darbuka düm',1,64],['tek','Darbuka tek',0.9,62],['rise','Yükselen gürültü',.4,55],['boom','Darbe',.8,57],['rcr','Ters zil',.6,55]].forEach(([i,n,g,gm])=>S(i,n,3,'d',g,gm,{d:1}));
+[['brs','Fırça trampet',1.1,38],['konga','Konga ince',.8,62],['kongal','Konga kalın',.85,64],['klave','Klave',.45,75],['kasik','Kaşık',.7,85],['davul','Davul',.75,35],['kph','Phonk kick',.6,36],['yag','Yağmur',.5,70],['viny','Plak cızırtısı',.5,70],['k909','Kick 909',0.7,36],['k808','Kick 808',0.6,35],['khard','Sert kick',.6,36],['kac','Akustik kick',1.2,36],['s909','Trampet 909',1.05,40],['sac','Akustik trampet',1.5,38],['clap','El çırpma',1.15,39],['rim','Rim',0.75,37],['hhc','Kapalı hi-hat',0.85,42],['hho','Açık hi-hat',0.75,46],['shk','Shaker',0.8,70],['tamb','Tef',0.8,54],['crash','Crash zil',0.55,49],['ride','Ride zil',0.6,51],['tom','Tom',.75,47],['cow','Cowbell',0.7,56],['dum','Darbuka düm',1,64],['tek','Darbuka tek',0.9,62],['rise','Yükselen gürültü',.4,55],['boom','Darbe',.8,57],['rcr','Ters zil',.6,55]].forEach(([i,n,g,gm])=>S(i,n,3,'d',g,gm,{d:1}));
 INS.smp={id:'smp',n:'Ses dosyası',c:-1,k:'d',g:.8,gm:0,p:{...BP}};
 const PT={a:['Atak',.001,2,2.4,v=>v<1?Math.round(v*1000)+' ms':v.toFixed(2)+' s'],d:['Düşüş',.02,3,2,v=>v.toFixed(2)+' s'],s:['Tutma',0,1,1,v=>Math.round(v*100)+'%'],r:['Bırakma',.02,4,2.2,v=>v.toFixed(2)+' s'],
  cut:['Filtre',0,1,1,v=>{const h=cutHz(v);return h>=1000?(h/1000).toFixed(1)+' kHz':Math.round(h)+' Hz'}],res:['Rezonans',0,1,1,v=>Math.round(v*100)+'%'],env:['Filtre zarfı',0,1,1,v=>Math.round(v*100)+'%'],fd:['Zarf süresi',.03,2,2,v=>v.toFixed(2)+' s'],
@@ -64,7 +66,7 @@ const hsh=(a,b)=>{let x=Math.imul(a+7|0,374761393)^Math.imul(b+3|0,668265263);x=
 const huT=(c,n,t)=>P.hu&&!c.src?(hsh(t,c.id*131+n.k)+hsh(t,c.id*17+n.k+5))*.009*P.hu:0,huV=(c,n,t)=>clamp(n.v*(1+(P.hu?hsh(t,c.id*31+n.k+9)*.24*P.hu:0)),.03,1);
 const brF=t=>P.br&&P.ez?1-.82*(.5+.5*Math.cos(2*Math.PI*t/(brBars()*BAR))):1;
 const brS=g=>{const l=P.ez&&P.ez.lay.find(x=>x.r==='ak');return l?l.c.map(c=>g.st.get(c)).filter(Boolean):[]};
-const ezM=()=>(ED.view==='ez'||ED.view==='ses')&&!!P.ez&&ezOK(),loopL=()=>ezM()?1536:PA(ED.pat).bars*BAR;
+const ezM=()=>['ez','ses','vid'].includes(ED.view)&&!!P.ez&&ezOK(),loopL=()=>ezM()?1536:PA(ED.pat).bars*BAR;
 const TRK=12;
 const SCALES={off:['Kapalı',[]],maj:['Majör',[0,2,4,5,7,9,11]],min:['Minör',[0,2,3,5,7,8,10]],hmin:['Armonik minör',[0,2,3,5,7,8,11]],dor:['Dorian',[0,2,3,5,7,9,10]],phr:['Frigyen',[0,1,3,5,7,8,10]],mix:['Miksolidyen',[0,2,4,5,7,9,10]],hic:['Hicaz',[0,1,4,5,7,8,10]],pmaj:['Pentatonik majör',[0,2,4,7,9]],pmin:['Pentatonik minör',[0,3,5,7,10]],blu:['Blues',[0,3,5,6,7,10]]};
 const CH=id=>P.ch.find(c=>c.id===id),PA=id=>P.pat.find(c=>c.id===id);
@@ -137,7 +139,7 @@ function voice(g,h,key,vel,t,dur){
  let gb=getBuf(h,I.k==='d'?60:k);if(!gb&&I.k!=='o')return null;
  const env=c.createGain(),e=env.gain,lv=I.g*(.12+.88*vel**1.5),src=[],V={t,key,env,src};e.value=0;
  const cut=x=>{x=Math.max(x,c.currentTime);e.cancelScheduledValues(x);e.setTargetAtTime(0,x,.006);for(const q of src)try{q.stop(x+.05)}catch(_){}};V.kill=cut;
- if(h.src)for(const z of P.ch)if(z.duck>.01&&z.id!==h.id){const d=g.st.get(z.id).du.gain;d.setTargetAtTime(1-z.duck*.95,t,.005);d.setTargetAtTime(1,t+.06,.085)}
+ if(h.src)for(const z of P.ch)if(z.duck>.01&&z.id!==h.id){const d=g.st.get(z.id)?.du.gain;if(!d)continue;d.setTargetAtTime(1-z.duck*.95,t,.005);d.setTargetAtTime(1,t+.06,.085)}
  let dst=env,lf=null;const base=cutHz(p.cut);
  if(p.ld>.01||p.cut<.995||p.env>.01||I.k==='o'||p.res>.1){const f=c.createBiquadFilter();if(KR)for(const q of[f.frequency,f.detune,f.Q,f.gain])try{q.automationRate='k-rate'}catch(_){}f.type='lowpass';f.Q.value=p.res*p.res*22+.3;const vb=I.k==='o'?1:.45+.55*vel,b=Math.min(20000,base*(I.k==='s'?vb*1.1:1));
   if(p.env>.01){f.frequency.setValueAtTime(Math.min(20000,b*2**(p.env*5.5*(.4+.6*vel))),t);f.frequency.setTargetAtTime(b,t+.002,p.fd/3)}else f.frequency.value=b;if(p.ld>.01){const o=c.createOscillator(),q=c.createGain();o.frequency.value=EB()/15/Math.max(1,Math.round(p.lr));q.gain.value=p.ld*3400;o.connect(q).connect(f.detune);o.start(t);lf=o}f.connect(env);dst=f}

@@ -53,6 +53,12 @@ function DSP(){
   harp:{dur:5,B:3e-5,pick:.32,tilt:1.15,br:2600,d0:.65,d1:1.1,fast:2.4,det:1e-4,at:.002,th:.25,n:30},
   guitar:{dur:4,B:5e-5,pick:.2,tilt:.85,br:2300,d0:.8,d1:1.3,fast:3,det:1e-4,at:.0015,th:.7,thc:.12,n:34},
   baglama:{dur:3,B:9e-5,pick:.1,tilt:.42,br:3600,d0:1.1,d1:.7,fast:2.6,det:1.3e-3,at:.0007,th:.6,thc:.35,n:44},
+  egit:{dur:4,B:6e-5,pick:.13,tilt:.8,br:2900,d0:.7,d1:.7,fast:2.4,det:6e-4,at:.001,th:.25,thc:.3,n:36},
+  agit:{dur:4,B:8e-5,pick:.16,tilt:.6,br:3900,d0:.75,d1:.8,fast:2.8,det:3e-4,at:.001,th:.6,thc:.3,n:44},
+  kanun:{dur:3.4,B:5e-5,pick:.07,tilt:.35,br:4600,d0:.9,d1:.45,fast:2.2,det:1.1e-3,at:.0006,th:.4,thc:.4,n:46},
+  ud:{dur:2.6,B:5e-5,pick:.22,tilt:.95,br:1700,d0:1.3,d1:1.9,fast:2.6,det:7e-4,at:.0015,th:.9,thc:.14,n:30},
+  ebas:{dur:4,B:5e-5,pick:.24,tilt:.95,br:1100,d0:.7,d1:2.2,fast:2.4,det:0,at:.003,th:.5,thc:.1,n:24},
+  kbas:{dur:2.6,B:3e-5,pick:.3,tilt:1.15,br:750,d0:1.5,d1:3,fast:1.8,det:1e-4,at:.005,th:1.1,thc:.06,n:20},
   pizz:{dur:1.4,B:4e-5,pick:.18,tilt:1.1,br:1500,d0:4.2,d1:5,fast:2.4,det:4e-4,at:.003,th:.9,n:20},
   mbox:{dur:3.6,rat:[[1,1],[2.01,.12],[6.27,.42],[9.1,.1],[17.5,.05]],d0:.9,d1:.35,fast:2.5,det:2e-4,at:.0008,th:.15,thc:.6},
   marimba:{dur:1.8,rat:[[1,1],[3.93,.3],[9.6,.09]],d0:2.6,d1:3.4,fast:2,det:1e-4,at:.0015,th:.6},
@@ -67,6 +73,11 @@ function DSP(){
   clar:{bw:6,bs:1,mono:1,nz:.06,h:(n,f)=>(n%2?1:.09+n*.02)*saw(n)**.9*lp(f,2800)},
   oboe:{bw:7,bs:1,mono:1,nz:.05,h:(n,f)=>saw(n)**.45*(.12+fm(f,[[1150,380,1],[2900,600,.45]]))*lp(f,6000)},
   brass:{bw:16,bs:.9,h:(n,f)=>saw(n)**.6*(.4+fm(f,[[500,280,.6],[1200,500,.5]]))*lp(f,2600)},
+  sax:{bw:15,bs:.9,mono:1,nz:.22,nc:2600,h:(n,f)=>saw(n)**.62*(.14+fm(f,[[560,220,1],[1250,360,.75],[2700,600,.4]]))*lp(f,4600)},
+  trp:{bw:7,bs:.9,mono:1,nz:.05,nc:4000,h:(n,f)=>saw(n)**.4*(.2+fm(f,[[1250,520,1],[2600,800,.55]]))*lp(f,5200)},
+  zurna:{bw:12,bs:.9,mono:1,nz:.06,nc:4000,h:(n,f)=>saw(n)**.22*(.12+fm(f,[[1150,420,1],[3100,800,.9]]))*lp(f,7500)},
+  agor:{bw:17,bs:.8,h:(n,f)=>saw(n)**.55*(n%2?1:.72)*(.3+fm(f,[[700,420,.7],[2100,900,.45]]))*lp(f,4800)},
+  hamm:{bw:13,bs:.5,st:[[.5,.7],[1,1],[1.5,.55],[2,.6],[3,.28],[4,.3],[6,.1],[8,.16]]},
   choir:{bw:42,bs:.8,nz:.1,nc:3000,h:(n,f)=>saw(n)**.75*(.05+fm(f,[[680,150,1],[1120,170,.6],[2650,260,.3],[3400,320,.2]]))},
   vox:{bw:20,bs:.8,nz:.06,nc:3000,h:(n,f)=>saw(n)**.7*(.05+fm(f,[[480,130,1],[860,150,.8],[2700,260,.28],[3300,300,.16]]))},
   organ:{bw:4,st:[[.5,.6],[1,1],[2,.75],[3,.35],[4,.5],[5,.12],[6,.22],[8,.32],[10,.06],[12,.1],[16,.1]]},
@@ -83,6 +94,7 @@ function DSP(){
   ifft(re,im);return[Float32Array.from(re),Float32Array.from(im)]}
  // Phonk cowbell ve kirli 808: perdeli, vuruşlu
  const Q={
+  dist:m=>{const f=hz(m),n=3.6,x=arr(n),y=arr(n);let a=rnd(),b=rnd(),c=rnd();for(let i=0;i<x.length;i++){const t=i/SR,g=(5.5*Math.exp(-t*.9)+1.6)*Math.min(1,t*700),v=.0012*Math.sin(t*31);a+=2*f*(1+v)/SR;b+=2*f*1.0032*(1-v)/SR;c+=2*f*.9971/SR;if(a>1)a-=2;if(b>1)b-=2;if(c>1)c-=2;const e=Math.min(1,(n-t)*6);x[i]=Math.tanh((a+b*.7)*g)*e;y[i]=Math.tanh((a+c*.7)*g)*e}for(const z of[x,y]){bq(z,'hp',95,.7);bq(z,'lp',4300,.9);bq(z,'lp',5200,.6)}return norm([x,y],.85)},
   cowb:m=>{const f=hz(m),x=arr(1.1),y=arr(1.1);for(let i=0;i<x.length;i++){const t=i/SR,e=(.55*Math.exp(-t*22)+.45*Math.exp(-t*4.5))*Math.min(1,t*900)*Math.min(1,(1.1-t)*20),a=(t*f)%1<.5?1:-1,b=(t*f*1.483)%1<.5?1:-1;x[i]=(a+.7*b)*e;y[i]=(a*.35+b*.15)*e}bq(x,'bp',Math.min(5200,f*3.1),.8);for(let i=0;i<x.length;i++)x[i]=Math.tanh((x[i]+y[i])*2.2);return norm([bq(x,'lp',7500,.7)],.85)},
   b808:m=>{const f=hz(m),n=2.4,x=arr(n);let p=0;for(let i=0;i<x.length;i++){const t=i/SR;p+=TAU*f*(1+1.6*Math.exp(-t*70))/SR;x[i]=Math.tanh(Math.sin(p)*(2.6*Math.exp(-t*1.1)+.5))*Math.exp(-t*1.25)*Math.min(1,t*500)*Math.min(1,(n-t)*12)}return norm([bq(x,'lp',3200,.6)],.9)}};
  // Davullar
@@ -108,6 +120,12 @@ function DSP(){
   ride:()=>bq(mixd([metal(1.6,417,t=>exp(-t*3)),.5],[tone(1.6,t=>3150,t=>exp(-t*5)),.5],[noise(.05,t=>exp(-t*80)),.8]),'hp',2600,.7),
   tom:()=>mixd([tone(.6,t=>104+62*exp(-t*16),t=>exp(-t*7)),1],[bq(noise(.04,t=>exp(-t*90)),'lp',2400,.7),.5]),
   cow:()=>{const x=arr(.4);for(let i=0;i<x.length;i++){const t=i/SR;x[i]=(((t*545)%1<.5?1:-1)+((t*815)%1<.5?1:-1))*(.65*exp(-t*40)+.35*exp(-t*9))}return bq(x,'bp',1900,.7)},
+  brs:()=>mixd([bq(noise(.34,t=>Math.min(1,t*60)*exp(-t*13)),'bp',4200,.4),1],[tone(.12,t=>210,t=>exp(-t*34)),.35]),
+  konga:()=>mixd([tone(.4,t=>330+50*exp(-t*50),t=>exp(-t*13)),1],[bq(noise(.02,t=>exp(-t*220)),'bp',1900,.7),.9]),
+  kongal:()=>mixd([tone(.5,t=>205+34*exp(-t*40),t=>exp(-t*9)),1],[bq(noise(.02,t=>exp(-t*200)),'bp',1100,.7),.7]),
+  klave:()=>tone(.13,t=>2480,t=>exp(-t*42)*Math.min(1,t*2500)),
+  kasik:()=>mixd([tone(.06,t=>1850,t=>exp(-t*95)),.8],[tone(.05,t=>2900,t=>exp(-t*120)),.55],[noise(.006,t=>exp(-t*600)),.4]),
+  davul:()=>mixd([tone(1.1,t=>62+52*exp(-t*20),t=>exp(-t*4.6)),1.2],[bq(noise(.05,t=>exp(-t*80)),'lp',1500,.7),.9],[tone(.4,t=>124,t=>exp(-t*12)),.35]),
   shk:()=>bq(noise(.14,t=>Math.min(1,t*38)*exp(-Math.max(0,t-.026)*42)),'hp',5200,.7),
   tamb:()=>bq(mixd([metal(.35,620,t=>exp(-t*15)),.6],[noise(.35,t=>exp(-t*19)),.7]),'hp',7600,1.4),
   dum:()=>mixd([tone(.55,t=>88+34*exp(-t*26),t=>exp(-t*7.5)),1],[tone(.25,t=>182,t=>exp(-t*18)),.3],[bq(noise(.02,t=>exp(-t*200)),'lp',1800,.7),.8]),
