@@ -1,0 +1,21 @@
+// Vokal ve davul ayırma işçisi: MDX-Net modelleri, ONNX Runtime Web ile kullanıcının kendi cihazında (varsa ekran kartında) çalışır.
+// Gelen: {is:'ac',model,gpu} ya da {L,R} (tam bir pencere, uz(model) örnek). Giden: {L,R} aynı uzunlukta, yalnız istenen ses.
+const MD={vokal2:{n:7680,F:3072,T:256,k:1.021,s:.47,c:[.263,.3,.119,.041,-.777,.285,.139,-.244]},vokalk:{n:6144,F:2048,T:256,k:1.035,s:.1,c:[-.002,-.096,-.206,-.029,.027,-.075,-.132,.19]},davul2:{n:4096,F:2048,T:128,k:1,s:.25,c:[-1.938,.028,.247,-.028,-.056,-.081,-.008,.106]}},H=1024;let ses=null,M=null,F=null,W=null;
+// karışık tabanlı FFT (7680 = 2^9·15); ileri yön e^{-j}
+function fftK(N){const as=[];let m=N;for(const p of[4,2,3,5])while(m%p===0){as.push(p);m/=p}const C=new Float64Array(N),S=new Float64Array(N);for(let i=0;i<N;i++){C[i]=Math.cos(2*Math.PI*i/N);S[i]=-Math.sin(2*Math.PI*i/N)}let xr=new Float64Array(N),xi=new Float64Array(N);
+ return(re,im)=>{let ar=re,ai=im,br=xr,bi=xi,n=N,s=1;for(const p of as){const q=n/p;if(p===4){for(let k=0;k<q;k++){const t1=k*s,t2=2*t1%N,t3=3*t1%N,c1=C[t1],d1=S[t1],c2=C[t2],d2=S[t2],c3=C[t3],d3=S[t3],i0=s*k,i1=s*(k+q),i2=s*(k+2*q),i3=s*(k+3*q),o=s*4*k;for(let j=0;j<s;j++){const a=ar[i0+j],b=ai[i0+j],c=ar[i1+j],d=ai[i1+j],e=ar[i2+j],f=ai[i2+j],g=ar[i3+j],h=ai[i3+j],x=a+e,y=b+f,z=a-e,w=b-f,u=c+g,v=d+h,l=c-g,m=d-h;br[o+j]=x+u;bi[o+j]=y+v;let r=z+m,q2=w-l;br[o+s+j]=r*c1-q2*d1;bi[o+s+j]=r*d1+q2*c1;r=x-u;q2=y-v;br[o+2*s+j]=r*c2-q2*d2;bi[o+2*s+j]=r*d2+q2*c2;r=z-m;q2=w+l;br[o+3*s+j]=r*c3-q2*d3;bi[o+3*s+j]=r*d3+q2*c3}}}else for(let k=0;k<q;k++){for(let j=0;j<s;j++){for(let u=0;u<p;u++){let a=0,b=0;for(let v=0;v<p;v++){const i=(u*v%p)*(N/p),x=ar[j+s*(k+q*v)],y=ai[j+s*(k+q*v)];a+=x*C[i]-y*S[i];b+=x*S[i]+y*C[i]}const t=u*k*s%N;br[j+s*(p*k+u)]=a*C[t]-b*S[t];bi[j+s*(p*k+u)]=a*S[t]+b*C[t]}}}let t=ar;ar=br;br=t;t=ai;ai=bi;bi=t;n=q;s*=p}
+  if(ar!==re){re.set(ar);im.set(ai)}}}
+const uz=m=>H*(m.T-1);
+async function ac(d){M=MD[d.model];F=fftK(M.n);W=new Float64Array(M.n);for(let i=0;i<M.n;i++)W[i]=.5-.5*Math.cos(2*Math.PI*i/M.n);importScripts(d.gpu?'ort.webgpu.min.js':'ort.wasm.min.js');ort.env.wasm.numThreads=1;ort.env.logLevel='error';const r=await fetch(d.model+'.onnx');if(!r.ok)throw Error('Ayırma modeli indirilemedi');
+ const b=new Uint8Array(await r.arrayBuffer());postMessage({indi:1});ses=await ort.InferenceSession.create(b,{executionProviders:[d.gpu?'webgpu':'wasm']});
+ // bazı ekran kartı sürücüleri yanlış sonuç veriyor: bilinen bir girdinin bilinen cevabıyla doğrula, tutmazsa işlemciye dönülür
+ if(d.gpu){const x=new Float32Array(4*M.F*M.T);for(let i=0;i<x.length;i++)x[i]=Math.sin(i*.37)*2;const y=await kos(x);let h=0;M.c.forEach((v,k)=>h=Math.max(h,Math.abs(v-y[Math.floor(y.length*k/9)+517])));if(!(h<M.s*.12))throw Error('ekran kartı')}}
+async function kos(x){const c=await ses.run({[ses.inputNames[0]]:new ort.Tensor('float32',x,[1,4,M.F,M.T])}),h=c[ses.outputNames[0]],y=h.location==='gpu-buffer'?await h.getData():h.data;let e=0;for(let i=0;i<y.length;i+=997)e+=y[i];if(!isFinite(e))throw Error('model');return y}
+async function yap(L,R){const{n,F:B,T,k}=M,N2=n/2,x=new Float32Array(4*B*T),re=new Float64Array(n),im=new Float64Array(n),U=L.length,g=(A,i)=>i<0?A[-i]:i>=U?A[2*U-2-i]:A[i];
+ for(let t=0;t<T;t++){const o=t*H-N2;for(let i=0;i<n;i++){re[i]=g(L,o+i)*W[i];im[i]=g(R,o+i)*W[i]}F(re,im);for(let f=3;f<B;f++){const m=n-f;x[f*T+t]=(re[f]+re[m])/2;x[(B+f)*T+t]=(im[f]-im[m])/2;x[(2*B+f)*T+t]=(im[f]+im[m])/2;x[(3*B+f)*T+t]=(re[m]-re[f])/2}}
+ const y=await kos(x),oL=new Float32Array(U),oR=new Float32Array(U),w=new Float32Array(U);
+ // ters dönüşüm: Z = sol + j·sağ, tek FFT ile iki kanal
+ for(let t=0;t<T;t++){re.fill(0);im.fill(0);for(let f=0;f<B&&f<=N2;f++){const a=y[f*T+t],b=y[(B+f)*T+t],c=y[(2*B+f)*T+t],d=y[(3*B+f)*T+t],m=(n-f)%n;re[f]=a-d;im[f]=b+c;if(f&&f<N2){re[m]=a+d;im[m]=c-b}}
+  F(im,re);const o=t*H-N2;for(let i=Math.max(0,-o);i<n&&o+i<U;i++){const v=W[i];oL[o+i]+=re[i]*v;oR[o+i]+=im[i]*v;w[o+i]+=v*v}}
+ for(let i=0;i<U;i++){const v=k/n/Math.max(w[i],1e-6);oL[i]*=v;oR[i]*=v}return[oL,oR]}
+onmessage=async e=>{const d=e.data;try{if(d.is==='ac'){await ac(d);postMessage({hazir:1});return}const[L,R]=await yap(d.L,d.R);postMessage({L,R,i:d.i},[L.buffer,R.buffer])}catch(x){postMessage({no:String(x&&x.message||x)})}};

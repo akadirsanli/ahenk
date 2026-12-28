@@ -236,7 +236,7 @@ async function give(blob,name){if(DLP){const d=await DLP;if(!d)return toast('Bu 
 let busy=false;
 /* MP3: LAME kodlayıcı ayrı iş parçacığında çalışır, ekran donmaz */
 // 112 altında kodlayıcı örnekleme hızını düşürüyor ve ses bozuluyor; daha aşağı inme
-const FMT={s:['MP3, küçük','112 kb/sn; mesajla göndermek için',112],m:['MP3','192 kb/sn; yüksek kalite',192],w:['WAV','Kayıpsız, en büyük dosya',1411.2]};
+const FMT={s:['MP3, küçük','112 kb/sn; mesajla göndermek için',112],m:['MP3','192 kb/sn; yüksek kalite',192],b:['MP3, en iyi','320 kb/sn; duyulan fark kalmaz',320],w:['WAV','Kayıpsız, en büyük dosya',1411.2]};
 let fmt='m';try{const v=localStorage.getItem('ahenk.fmt');if(Object.hasOwn(FMT,v))fmt=v}catch(e){}
 const mbs=(s,k)=>{const m=s*k/8000;return(m<10?m.toFixed(1):Math.round(m)).toString().replace('.',',')+' MB'};
 function mp3Blob(b,kb,title){return new Promise((ok,no)=>{const src=$('lame').textContent+`;onmessage=e=>{try{const[l,r,kb]=e.data,E=new lamejs.Mp3Encoder(2,44100,kb),o=[],n=1152*40,q=x=>{const y=new Int16Array(x.length);for(let i=0;i<y.length;i++)y[i]=Math.max(-32768,Math.min(32767,Math.round(x[i]*32767)));return y};for(let i=0;i<l.length;i+=n){const d=E.encodeBuffer(q(l.subarray(i,i+n)),q(r.subarray(i,i+n)));if(d.length)o.push(new Uint8Array(d));if(i/n%8===0)postMessage(i/l.length)}const d=E.flush();if(d.length)o.push(new Uint8Array(d));postMessage(o)}catch(x){postMessage('!'+x.message)}}`,u=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),w=new Worker(u),end=()=>{w.terminate();URL.revokeObjectURL(u)};

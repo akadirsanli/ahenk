@@ -26,3 +26,7 @@ Diğer bütün sesler uygulamanın içinde hesaplanarak üretilir.
 # MP3 kodlayıcı
 
 `src/lame.js`, [@breezystack/lamejs](https://www.npmjs.com/package/@breezystack/lamejs) 1.2.7 paketinin değiştirilmemiş `dist/lamejs.iife.js` dosyasıdır. LAME kodlayıcısının JavaScript sürümüdür, [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html) lisanslıdır.
+
+# Vokal ve davul ayırma
+
+Modeller Ultimate Vocal Remover (UVR), KUIELab-MDX-Net ve Deezer Spleeter projelerinindir, hepsi MIT lisanslıdır. Ayrıntısı: [ayir/LISANS.md](ayir/LISANS.md)

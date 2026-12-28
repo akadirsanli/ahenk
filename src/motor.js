@@ -187,7 +187,7 @@ try{const w=new Worker(URL.createObjectURL(new Blob(['let i;onmessage=e=>{clearI
 let itv=null;const timer=on=>{if(tmr)tmr.postMessage(on?1:0);clearInterval(itv);if(on)itv=setInterval(pumpT,tmr?120:25)};
 function audio(){ // telefonda müzik yaparken geniş tampon (kopma olmaz), piyano çalarken kısa gecikme
  const w=LITE?(ED.view==='piano'||ED.view==='ses'?'balanced':'playback'):'interactive';if(AC&&LITE&&AC._w!==w&&!T.on&&!HELD.size){AC.close();AC=G=null}
- if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}AC=new(window.AudioContext||window.webkitAudioContext)({latencyHint:w});AC._w=w;G=mkGraph(AC,true);if(T.lv>1)G.rev.disconnect(G.cv)}if(AC.state!=='running')AC.resume();return AC}
+ if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}{const Y=window.AudioContext||window.webkitAudioContext;/* sesler 44,1 kHz; bağlam 48 kHz açılırsa tarayıcı her sesi kaba yöntemle çevirir */try{AC=new Y({latencyHint:w,sampleRate:44100})}catch(e){AC=new Y({latencyHint:w})}}AC._w=w;G=mkGraph(AC,true);if(T.lv>1)G.rev.disconnect(G.cv)}if(AC.state!=='running')AC.resume();return AC}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&T.on&&AC.state!=='running')AC.resume()});
 const nowA=()=>AC.currentTime-Math.min(.4,AC.outputLatency||0);
 function click(t,hi){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=hi?1760:1175;g.gain.setValueAtTime(.32,t);g.gain.setTargetAtTime(0,t+.01,.014);o.connect(g).connect(G.pre);o.start(t);o.stop(t+.12)}
@@ -226,9 +226,10 @@ async function renderWav(song,loops,rg){await ready();if(song)await trHaz();cons
  let i=0;const go=t=>{while(i<ev.length&&ev[i][0]<t){const[a,h,n,l,v,x,tp]=ev[i++],V=voice(g,h,n.k,v,a,l);if(V&&x!=null)V.kill(x);if(tp)tapeV(V,a,(tw[0]-S)*sp,(tw[1]-S)*sp,0)}};
  if(typeof c.suspend==='function'){const Q=1.5;go(Q);for(let t=Q;t<dur;t+=Q)c.suspend(t).then(()=>{go(t+Q);toast('Ses hazırlanıyor: '+Math.round(t/dur*100)+'%',5000);c.resume()})}else go(1e9);
  return c.startRendering()}
-function wavBlob(b){const n=b.length,L=b.getChannelData(0),R=b.getChannelData(1),o=new DataView(new ArrayBuffer(44+n*4)),w=(p,s)=>[...s].forEach((c,i)=>o.setUint8(p+i,c.charCodeAt(0)));
- w(0,'RIFF');o.setUint32(4,36+n*4,true);w(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,2,true);o.setUint32(24,44100,true);o.setUint32(28,176400,true);o.setUint16(32,4,true);o.setUint16(34,16,true);w(36,'data');o.setUint32(40,n*4,true);
- for(let i=0,p=44;i<n;i++,p+=4){o.setInt16(p,Math.max(-1,Math.min(1,L[i]))*32767,true);o.setInt16(p+2,Math.max(-1,Math.min(1,R[i]))*32767,true)}return new Blob([o.buffer],{type:'audio/wav'})}
+function wavBlob(b,bit=16){const n=b.length,L=b.getChannelData(0),R=b.getChannelData(1),y=bit/8,o=new DataView(new ArrayBuffer(44+n*2*y)),w=(p,s)=>[...s].forEach((c,i)=>o.setUint8(p+i,c.charCodeAt(0)));
+ w(0,'RIFF');o.setUint32(4,36+n*2*y,true);w(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,2,true);o.setUint32(24,44100,true);o.setUint32(28,88200*y,true);o.setUint16(32,2*y,true);o.setUint16(34,bit,true);w(36,'data');o.setUint32(40,n*2*y,true);
+ if(bit===24)for(let i=0,p=44;i<n;i++)for(const X of[L,R]){const v=Math.round(Math.max(-1,Math.min(1,X[i]))*8388607);o.setInt16(p,v&65535,true);o.setInt8(p+2,v>>16);p+=3}
+ else for(let i=0,p=44;i<n;i++,p+=4){o.setInt16(p,Math.max(-1,Math.min(1,L[i]))*32767,true);o.setInt16(p+2,Math.max(-1,Math.min(1,R[i]))*32767,true)}return new Blob([o.buffer],{type:'audio/wav'})}
 function midiBlob(song){const u=(n,b)=>{const r=[];for(let i=b-1;i>=0;i--)r.push(n>>>i*8&255);return r},vl=n=>{const r=[n&127];while(n>>=7)r.unshift(n&127|128);return r},trk=d=>[77,84,114,107,...u(d.length+4,4),...d,0,255,47,0];
  const L=song?songEnd():loopL(),by=new Map();emit(0,L,song,ED.pat,(h,n,t,l)=>{if(!by.has(h.id))by.set(h.id,[]);const d=INS[h.ins].c===3,k=Math.max(0,Math.min(127,d?INS[h.ins].gm:n.k+h.p.tr)),v=Math.max(1,Math.round(n.v*127));by.get(h.id).push([t,1,k,v],[t+Math.max(1,Math.min(l,L-t)),0,k,0])});
  const q=Math.round(6e7/EB()),T0=[trk([0,255,81,3,...u(q,3),0,255,88,4,4,2,24,8])];let mc=0;
